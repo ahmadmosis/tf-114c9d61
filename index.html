@@ -285,6 +285,9 @@ a{color:inherit}.l2,.hint,.note,.crumb{color:var(--mute)}
 .opt:has(input:checked){border-color:var(--gold)}
 .opt.right{border-color:var(--grn);background:linear-gradient(180deg,#14533A,#0F3A2A)}
 .opt.wrong{border-color:var(--bad);background:#3A1A24}
+.opt.right:has(input:checked){border-color:var(--grn)}.opt.wrong:has(input:checked){border-color:var(--bad)}
+.b{scroll-margin-bottom:120px;scroll-margin-top:90px}
+.need{color:#FFD36A;font-weight:700;margin:8px 0 0}
 .fb{background:#10274D;border:1px solid #2A4479}.fb.ok{background:#0F3A2A;border-color:#1F7A4D}.fb.no{background:#3A1A24;border-color:#7A2F3D}
 .fb.ok>b{color:var(--grn)}.fb.no>b{color:var(--bad)}
 input[type=text],input[type=email],input[type=date],select,textarea{background:#0E1B35!important;color:#fff!important;border:1.5px solid var(--line)!important;border-radius:12px}
@@ -303,7 +306,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;outli
 .welcome{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:14px}
 .avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(180deg,#2B4475,#1A2D55);border:2px solid #3A5A94;display:grid;place-items:center;color:#C9D2E6;flex:none}
 .avatar svg{width:30px;height:30px}
-.welcome b{font-size:19px;color:#fff;display:block;line-height:1.2}.welcome small{color:var(--mute);font-size:14px}
+.welcome b{font-size:19px;color:#fff;display:block;line-height:1.2}.welcome small{color:var(--mute);font-size:14px;display:block}
+.welcome small+.l2{display:block;margin-top:2px}
 .welcome .crown{margin-inline-start:auto;width:34px;height:34px;border-radius:50%;background:rgba(242,182,48,.15);color:var(--gold);display:grid;place-items:center;flex:none}
 .stat{display:flex;align-items:center;gap:16px;padding:18px;margin-bottom:14px}
 .stat .ring{width:118px;height:118px}
@@ -375,7 +379,7 @@ main{border-top-left-radius:0}
 <header class="top"><div class="in"><a href="#home" class="logo" id="logo" aria-label="Start">T</a><a href="#home" class="brand"><b id="bname">Taxi Fachkunde</b><small id="btag">Taxi &amp; Mietwagen · Fachkunde</small></a><div class="lsw" id="lsw" role="group" aria-label="Sprache"></div></div></header>
 <main id="app"><p>Lädt …</p></main>
 <div id="wm" aria-hidden="true"></div>
-<nav class="nav" aria-label="Hauptmenü"><div class="in" id="nav"></div><div class="side-foot dsk"><a class="promo" href="#exam"><b>Prüfungssimulation</b><span>40 Fragen wie in der echten IHK-Prüfung. Teste, ob du bereit bist.</span><i>Jetzt starten →</i></a><div class="side-links"><a href="#about">Über uns</a><a href="#kontakt">Kontakt</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#agb">AGB</a></div></div></nav>
+<nav class="nav" aria-label="Hauptmenü"><div class="in" id="nav"></div><div class="side-foot dsk"><a class="promo" href="#exam"><b>Prüfungssimulation</b><span>40 Übungsfragen aus allen Fächern. Teste, wo du stehst.</span><i>Jetzt starten →</i></a><div class="side-links"><a href="#about">Über uns</a><a href="#kontakt">Kontakt</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#agb">AGB</a></div></div></nav>
 <script src="legal.js?v=2026-12-15"></script>
 <script src="content/cases.js?v=2026-12-29"></script>
 <script>
@@ -387,7 +391,8 @@ const store={get(k,d){try{const v=localStorage.getItem('tp_'+k);return v?JSON.pa
 let stats=store.get('stats',{}); // {qid:{r:n,w:n,last}}
 // ---------- Sprache: de = nur Deutsch · ar = Deutsch + Arabisch · tr = Deutsch + Türkisch ----------
 let lang=store.get('lang2',null);
-if(!['de','ar','tr'].includes(lang)){const o=store.get('lang','both');lang=o==='de'?'de':'ar';store.set('lang2',lang)}
+if(!['de','ar','tr'].includes(lang)){const old=store.get('lang',null);const nl=((navigator.languages&&navigator.languages[0])||navigator.language||'de').toLowerCase();
+  lang=old==='de'?'de':old?'ar':nl.startsWith('ar')?'ar':nl.startsWith('tr')?'tr':'de';store.set('lang2',lang)}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // inline helper text in the chosen 2nd language (nothing in DE mode)
 const h2=(ar,tr,cls='l2')=>{if(lang==='de')return '';const t=lang==='ar'?ar:tr;if(!t)return '';return lang==='ar'?`<span class="${cls} ari">${esc(t)}</span>`:`<span class="${cls}" lang="tr">${esc(t)}</span>`};
@@ -398,6 +403,8 @@ const x2=(ar,tr,cls='')=>{if(lang==='de')return '';const t=lang==='ar'?ar:tr;if(
 const pick2=(de,ar,tr)=>lang==='ar'?(ar||de):lang==='tr'?(tr||de):de;
 const OK=()=>'Richtig! ✓'+(lang==='ar'?' صح':lang==='tr'?' Doğru':'');
 const NO=()=>'Leider falsch ✗'+(lang==='ar'?' غلط':lang==='tr'?' Yanlış':'');
+const need=(el,de,ar,tr)=>{if(!el)return;el.innerHTML=`<p class="need" role="alert">${esc(de)}${lang==='ar'?' – '+esc(ar):lang==='tr'?' – '+esc(tr):''}</p>`};
+const showBtn=b=>{if(!b)return;try{b.focus({preventScroll:true})}catch(e){b.focus()}const sm=matchMedia('(prefers-reduced-motion: reduce)').matches;b.scrollIntoView({block:'center',behavior:sm?'auto':'smooth'})};
 const NEAR=()=>'Nicht ganz ✗'+(lang==='ar'?' مش مزبوط':lang==='tr'?' Tam değil':'');
 const fmt=(n,d=2)=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
 const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
@@ -411,9 +418,9 @@ function readNum(v){v=String(v).trim().replace(/\s|€|%/g,'');if(!v)return NaN;
   if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');
   else if(/^-?\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');
   return parseFloat(v)}
-// Approximate answers count as right: rounding to whole numbers or a tiny difference (0.1 %) is fine.
+// Approximate answers count as right: a tiny difference (0.1 %) is fine; rounding to whole numbers only for values of 10 or more.
 function near(n,a,dec){if(!isFinite(n))return false;const d=Math.abs(n-a);
-  return d<=(dec?0.011:0.5)||Math.round(n)===Math.round(a)||d<=Math.abs(a)*0.001}
+  return d<=(dec?0.011:0.5)||(Math.abs(a)>=10&&Math.round(n)===Math.round(a))||d<=Math.abs(a)*0.001}
 // ---------- Brand (name still open: change it here only) ----------
 const BRAND={name:'Taxi Fachkunde',letter:'T',tag:'Lernplattform für Taxi & Mietwagen',email:''};
 $('#bname').textContent=BRAND.name;$('#btag').textContent=BRAND.tag;
@@ -493,7 +500,7 @@ function home(){
   const fc=CASES[Math.floor(Date.now()/864e5)%Math.max(1,nCases)];
   const dsk=`<div class="dsk"><div class="dgrid">
    <section class="hero"><span class="eyebrow">Fachkundeprüfung Taxi &amp; Mietwagen</span>
-    <h1>Lern smart. <em>Bestehe sicher.</em></h1>${h2('تعلّم بذكاء ونجح بثقة.','Akıllıca öğren, güvenle geç.')}
+    <h1>Lern smart. <em>Gut vorbereitet in die Prüfung.</em></h1>${h2('تعلّم بذكاء وادخل الامتحان وانت جاهز.','Akıllıca öğren, sınava hazır gir.')}
     ${cont}</section>
    <aside class="panel"><h3>Dein Fortschritt</h3><p class="sub">${pick2('Über alle Fächer','تقدّمك بكل المواد','Tüm derslerdeki ilerlemen')}</p>
     <div class="bigring">${ring(p)}<div class="ready"><b>${lv}</b>${ok} von ${tot} Fragen richtig beantwortet.</div></div>
@@ -699,7 +706,7 @@ function login(){
 function abo(){
   const A=window.LEGAL.anbieter;
   const ok='<span style="color:var(--ok);font-weight:800">✓</span>',no='<span style="color:#A8A29E">–</span>';
-  const F=[['Fach 1 (PBefG) komplett',1,1],['Rechentrainer',1,1],['Alle 11 Fächer',0,1],['Alle 189+ Prüfungsfragen',0,1],['Alle Videos (DE · AR · TR)',0,1],['Fallstudien',0,1],['Prüfungssimulation mit allen Fächern',0,1]];
+  const F=[['Fach 1 (PBefG) komplett',1,1],['Rechentrainer',1,1],['Alle 11 Fächer',0,1],['Alle 189 Prüfungsfragen',0,1],['Alle Videos (DE · AR · TR)',0,1],['Fallstudien',0,1],['Prüfungssimulation mit allen Fächern',0,1]];
   app.innerHTML=`<div class="crumb"><a href="#konto">Konto</a> › Abo</div><h1>Abo &amp; Preise</h1>${p2('جرّب مجاناً، وبعدين اشترك شهرياً. بتقدر تلغي بأي وقت.','Ücretsiz dene, sonra aylık abone ol. İstediğin zaman iptal edebilirsin.','margin:0 0 14px')}
   <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
    <article class="card"><h2>Kostenlos</h2><div class="big" style="font-size:36px">0 €</div><p class="hint">Ohne Konto</p>
@@ -841,17 +848,17 @@ function drawQ(){
   <form id="qf">${order.map(k=>`<label class="opt" data-k="${k}"><input type="${multi?'checkbox':'radio'}" name="a" value="${k}"><span>${esc(q.o[k])}</span></label>`).join('')}
   <div id="fb"></div><div class="row"><button class="b y" id="go" type="submit">Prüfen</button><button class="b o" id="reveal" type="button">Antwort anzeigen</button><a class="b o" href="${Q.back}">Beenden</a></div></form>`;
   $('#qf').onsubmit=e=>{e.preventDefault();if(Q.answered){Q.i++;Q.answered=false;return drawQ()}
-    const sel=[...app.querySelectorAll('input:checked')].map(x=>+x.value);if(!sel.length)return;
+    const sel=[...app.querySelectorAll('input:checked')].map(x=>+x.value);if(!sel.length)return need($('#fb'),'Bitte wähle zuerst eine Antwort.','اختار جواب أول.','Önce bir cevap seç.');
     const ok=sel.length===q.c.length&&sel.every(k=>q.c.includes(k));
     app.querySelectorAll('.opt').forEach(l=>{const k=+l.dataset.k;l.querySelector('input').disabled=true;if(q.c.includes(k))l.classList.add('right');else if(sel.includes(k))l.classList.add('wrong')});
     const st=stats[it.id]||{r:0,w:0};ok?st.r++:st.w++;st.last=ok;stats[it.id]=st;store.set('stats',stats);
     if(ok)Q.score++;
     $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?OK():NO()}</b>${qex(q)}</div>`;
-    Q.answered=true;$('#reveal').hidden=true;$('#go').textContent=Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis';$('#go').focus()};
+    Q.answered=true;$('#reveal').hidden=true;$('#go').textContent=Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis';showBtn($('#go'))};
   $('#reveal').onclick=()=>{if(Q.answered)return;
     app.querySelectorAll('.opt').forEach(l=>{const k=+l.dataset.k;l.querySelector('input').disabled=true;if(q.c.includes(k))l.classList.add('right')});
     $('#fb').innerHTML=`<div class="fb" style="background:#0F1D3A;border:1px solid var(--line)"><b>Richtige Antwort${q.c.length>1?'en':''}</b>${q.c.map(k=>`<div>✓ ${esc(q.o[k])}</div>`).join('')}${qex(q)}</div>`;
-    Q.answered=true;$('#reveal').hidden=true;$('#go').textContent=Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis';$('#go').focus()};
+    Q.answered=true;$('#reveal').hidden=true;$('#go').textContent=Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis';showBtn($('#go'))};
   scrollTo(0,0);
 }
 function endQuiz(){
@@ -998,7 +1005,7 @@ function calc(){
   const cx=CX[cur.k]||{},cdd=cur.s.length===1&&cx.d1?cx.d1:cx.d;
   const sol=ok=>{$('#chint').innerHTML='';$('#cfb').innerHTML=solBox(ok,cur.a,dec,cur.u,W[cur.k],cur.s,cur.x,WT[cur.k],lastAns,cdd)};
   $('#hintb').onclick=()=>{const el=$('#chint');el.innerHTML=el.innerHTML?'':hintHTML(cx.h)};
-  $('#cf').onsubmit=e=>{e.preventDefault();const n=readNum($('#ans').value);if(isNaN(n))return;lastAns=n;
+  $('#cf').onsubmit=e=>{e.preventDefault();const n=readNum($('#ans').value);if(isNaN(n))return need($('#cfb'),'Bitte gib zuerst eine Zahl ein.','اكتب رقم أول.','Önce bir sayı yaz.');lastAns=n;
     const ok=near(n,cur.a,dec);
     const st=stats['calc#'+cur.k]||{r:0,w:0};ok?st.r++:st.w++;stats['calc#'+cur.k]=st;store.set('stats',stats);sol(ok)};
   $('#show').onclick=()=>{lastAns=null;sol(null)};$('#next').onclick=calc;
@@ -1094,12 +1101,12 @@ async function caseRun(id){
     if(x.type==='mc'){
       const show=(ok,sel)=>{f.querySelectorAll('.opt').forEach(l=>{const k=+l.dataset.k;l.querySelector('input').disabled=true;if(x.c.includes(k))l.classList.add('right');else if(sel&&sel.includes(k))l.classList.add('wrong')});
         f.querySelector('.out').innerHTML=`<div class="fb ${ok===true?'ok':ok===false?'no':''}" style="${ok==null?'background:#0F1D3A;border:1px solid var(--line)':''}">${ok!=null?`<b>${ok?OK():NO()}</b>`:'<b>Richtige Antwort</b>'}<div class="expl" style="margin-top:8px">${esc(x.w)}</div>${x2(x.war,x.wtr,'l2x')}</div>`;f.querySelectorAll('button').forEach(b=>b.hidden=true)};
-      f.onsubmit=e=>{e.preventDefault();const sel=[...f.querySelectorAll('input:checked')].map(y=>+y.value);if(!sel.length)return;const ok=sel.length===x.c.length&&sel.every(k=>x.c.includes(k));CS.res[i]=ok;show(ok,sel);done()};
+      f.onsubmit=e=>{e.preventDefault();const sel=[...f.querySelectorAll('input:checked')].map(y=>+y.value);if(!sel.length)return need(f.querySelector('.out'),'Bitte wähle zuerst eine Antwort.','اختار جواب أول.','Önce bir cevap seç.');const ok=sel.length===x.c.length&&sel.every(k=>x.c.includes(k));CS.res[i]=ok;show(ok,sel);done()};
       f.querySelector('[data-show]').onclick=()=>{CS.res[i]=false;show(null);done()};
     }else{
       const X=x.h?{h:x.h,d:x.d}:null;const hb=f.querySelector('[data-hint]');if(hb)hb.onclick=()=>{const el=f.querySelector('.hout');el.innerHTML=el.innerHTML?'':hintHTML(X.h)};
       const show=(ok,mine)=>{f.querySelector('.hout').innerHTML='';f.querySelector('.out').innerHTML=solBox(ok,x.a,x.dec??2,x.u,x.w,x.s,x.war,x.wtr,mine,X&&X.d)};
-      f.onsubmit=e=>{e.preventDefault();const n=readNum(f.querySelector('input').value);if(isNaN(n))return;const ok=near(n,x.a,x.dec??2);CS.res[i]=ok;show(ok,n);done()};
+      f.onsubmit=e=>{e.preventDefault();const n=readNum(f.querySelector('input').value);if(isNaN(n))return need(f.querySelector('.out'),'Bitte gib zuerst eine Zahl ein.','اكتب رقم أول.','Önce bir sayı yaz.');const ok=near(n,x.a,x.dec??2);CS.res[i]=ok;show(ok,n);done()};
       f.querySelector('[data-show]').onclick=()=>{CS.res[i]=false;show(null);done()};
     }});
   $('#newcase').onclick=()=>caseRun(id);scrollTo(0,0);
