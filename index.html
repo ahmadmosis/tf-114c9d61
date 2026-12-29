@@ -377,6 +377,7 @@ main{border-top-left-radius:0}
 <div id="wm" aria-hidden="true"></div>
 <nav class="nav" aria-label="Hauptmenü"><div class="in" id="nav"></div><div class="side-foot dsk"><a class="promo" href="#exam"><b>Prüfungssimulation</b><span>40 Fragen wie in der echten IHK-Prüfung. Teste, ob du bereit bist.</span><i>Jetzt starten →</i></a><div class="side-links"><a href="#about">Über uns</a><a href="#kontakt">Kontakt</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#agb">AGB</a></div></div></nav>
 <script src="legal.js?v=2026-12-15"></script>
+<script src="content/cases.js?v=2026-12-29"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -582,7 +583,16 @@ function takeSessionFromUrl(){const h=location.hash;if(!/access_token=/.test(h))
   saveSess({access_token:at,refresh_token:q.get('refresh_token'),expires_at:+q.get('expires_at')||0,expires_in:+q.get('expires_in')||3600,user:{id:u.sub,email:u.email}});
   history.replaceState(null,'',location.pathname+'#konto');return true}
 
+// ÖFFENTLICHE TESTVERSION: alle Inhalte frei, ohne Login (Supabase pausiert). Für den Verkaufsstart wieder auf false setzen.
+const PUBLIC_MODE=true;
+async function loadPublic(){
+  const get=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Object.assign(new Error('load'),{status:r.status});return r.json()};
+  const [d,v]=await Promise.all([get('content/data.json?v=2026-12-29'),get('content/videos.json?v=2026-12-29')]);
+  D=Array.isArray(d.subjects)?d.subjects:[];V={subjects:(v&&v.subjects)||{}};
+  ACC.sub=true;ACC.devLimit=false;CASES=[];CASE_META_OK=false;window.__offline=false;saveOffline();drawWM();
+}
 async function loadBundle(){
+  if(PUBLIC_MODE)return loadPublic();
   let b;
   try{b=await rpc('get_bundle',{p_device:devId})}
   catch(e){if(e.status===401&&ACC.sess){saveSess(null);b=await rpc('get_bundle',{p_device:devId})}else throw e}
@@ -845,7 +855,7 @@ function drawQ(){
   scrollTo(0,0);
 }
 function endQuiz(){
-  const p=Math.round(Q.score/Q.list.length*100),pass=p>=50;
+  const p=Math.round(Q.score/Q.list.length*100),pass=p>=60;
   app.innerHTML=`<div class="crumb"><a href="#home">Start</a> › ${esc(Q.title)}</div><h1>Ergebnis</h1><section class="card xi" style="padding:20px">${ring(p)}<p style="font-weight:800;font-size:18px;margin:8px 0 0">${Q.score} von ${Q.list.length} richtig</p></section>
   <div class="res"><div><b>${Q.list.length}</b><small>Fragen</small></div><div><b style="color:var(--grn)">${Q.score}</b><small>Richtig</small></div><div><b style="color:var(--bad)">${Q.list.length-Q.score}</b><small>Falsch</small></div></div>
   <div class="pass${pass?'':' no'}"><span class="dot">${pass?'✓':'!'}</span><span><b>${pass?'Bestanden!':'Noch nicht bestanden'}</b></span></div>
@@ -858,7 +868,7 @@ function quizFor(id){const s=D.find(x=>x.id===id);if(!s)return home();if(s.locke
 function exam(){
   const total0=D.reduce((a,s)=>a+s.quiz.length,0);
   app.innerHTML=`<section class="card xi"><div class="ico">${svg('<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M8.5 10l1.5 1.5 3-3M8.5 15.5l1.5 1.5 3-3M15 10h1.5M15 15.5h1.5"/>')}</div><h1>Fachkunde<br>Prüfungssimulation</h1>${h2('امتحان تجريبي متل الحقيقي','Gerçeğe benzer deneme sınavı')}
-  <ul class="xl"><li>${I.layers}<span>40 Fragen aus allen ${ACC.sub?'':'freigeschalteten '}Fächern</span></li><li>${I.clock}<span>Max. 60 Minuten – lass dir Zeit</span></li><li>${I.trophy}<span>Ziel: mindestens 50 % richtig</span></li></ul>
+  <ul class="xl"><li>${I.layers}<span>40 Fragen aus allen ${ACC.sub?'':'freigeschalteten '}Fächern</span></li><li>${I.clock}<span>Max. 60 Minuten – lass dir Zeit</span></li><li>${I.trophy}<span>Ziel: mindestens 60 % richtig</span></li></ul>
   ${ACC.sub?'':'<p class="hint">Kostenlos: nur Fragen aus Fach 1. Alle Fächer mit Premium.</p>'}<button class="b y" id="xgo" type="button" style="width:100%;min-height:58px;font-size:18px">${I.play} Prüfung starten</button></section>`;
   $('#xgo').onclick=()=>{store.set('exams',store.get('exams',0)+1);examGo()};scrollTo(0,0);
 }
@@ -1011,7 +1021,16 @@ function vQ(q){if(!q||typeof q!=='object'||!isStr(q.q,1200)||!['w','war','wtr'].
   return false}
 const pickQ=q=>q.type==='num'?{type:'num',q:q.q,a:q.a,u:q.u,dec:q.dec,s:q.s.slice(),w:q.w,war:q.war,wtr:q.wtr,h:q.h,d:q.d}:{type:'mc',q:q.q,o:q.o.slice(),c:q.c.slice(),w:q.w,war:q.war,wtr:q.wtr};
 function vInst(d){return !!d&&d.v===1&&vMeta(d.meta)&&isStr(d.story,5000)&&isStr(d.arStory,8000)&&isStr(d.trStory,8000)&&Array.isArray(d.qs)&&d.qs.length>=1&&d.qs.length<=20&&d.qs.every(vQ)}
+function caseApiLocal(body){
+  const src=(window.CASES_SRC||[]).map(f=>{try{return f(HLP)}catch(e){return null}}).filter(Boolean);
+  if(body.action==='list')return {v:1,cases:src.map(pickMeta)};
+  const c=src.find(x=>x.id===body.id);if(!c)throw {code:'invalid'};
+  const d=c.make(HLP);
+  const qs=d.qs.map(q=>q.type==='num'&&!Number.isInteger(q.dec)?{...q,dec:Number.isInteger(q.a)?0:2}:q);
+  return {v:1,meta:pickMeta(c),story:d.story,arStory:d.arStory||'',trStory:d.trStory||'',qs};
+}
 async function caseApi(body){
+  if(PUBLIC_MODE)return caseApiLocal(body);
   if(!ACC.sess)throw {code:'login'};
   await refreshIfNeeded();if(!ACC.sess)throw {code:'login'};
   let r;try{r=await fetch(CASE_FN,{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+ACC.sess.access_token},body:JSON.stringify({...body,device:devId})})}catch(e){throw {code:'unavailable'}}
