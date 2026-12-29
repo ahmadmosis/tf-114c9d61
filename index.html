@@ -288,6 +288,10 @@ a{color:inherit}.l2,.hint,.note,.crumb{color:var(--mute)}
 .opt.right:has(input:checked){border-color:var(--grn)}.opt.wrong:has(input:checked){border-color:var(--bad)}
 .b{scroll-margin-bottom:120px;scroll-margin-top:90px}
 .need{color:#FFD36A;font-weight:700;margin:8px 0 0}
+/* lange deutsche Wörter (z. B. Unbedenklichkeitsbescheinigungen) auf schmalen Handys umbrechen */
+.q,.opt span,.expl,.fb{overflow-wrap:break-word;min-width:0}
+@media (max-width:420px){.q,.opt span{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:12 5 5}}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .fb{background:#10274D;border:1px solid #2A4479}.fb.ok{background:#0F3A2A;border-color:#1F7A4D}.fb.no{background:#3A1A24;border-color:#7A2F3D}
 .fb.ok>b{color:var(--grn)}.fb.no>b{color:var(--bad)}
 input[type=text],input[type=email],input[type=date],select,textarea{background:#0E1B35!important;color:#fff!important;border:1.5px solid var(--line)!important;border-radius:12px}
@@ -378,6 +382,7 @@ main{border-top-left-radius:0}
 <body>
 <header class="top"><div class="in"><a href="#home" class="logo" id="logo" aria-label="Start">T</a><a href="#home" class="brand"><b id="bname">Taxi Fachkunde</b><small id="btag">Taxi &amp; Mietwagen · Fachkunde</small></a><div class="lsw" id="lsw" role="group" aria-label="Sprache"></div></div></header>
 <main id="app"><p>Lädt …</p></main>
+<div id="live" class="vh" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="wm" aria-hidden="true"></div>
 <nav class="nav" aria-label="Hauptmenü"><div class="in" id="nav"></div><div class="side-foot dsk"><a class="promo" href="#exam"><b>Prüfungssimulation</b><span>40 Übungsfragen aus allen Fächern. Teste, wo du stehst.</span><i>Jetzt starten →</i></a><div class="side-links"><a href="#about">Über uns</a><a href="#kontakt">Kontakt</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#agb">AGB</a></div></div></nav>
 <script src="legal.js?v=2026-12-15"></script>
@@ -405,13 +410,19 @@ const OK=()=>'Richtig! ✓'+(lang==='ar'?' صح':lang==='tr'?' Doğru':'');
 const NO=()=>'Leider falsch ✗'+(lang==='ar'?' غلط':lang==='tr'?' Yanlış':'');
 const need=(el,de,ar,tr)=>{if(!el)return;el.innerHTML=`<p class="need" role="alert">${esc(de)}${lang==='ar'?' – '+esc(ar):lang==='tr'?' – '+esc(tr):''}</p>`};
 const showBtn=b=>{if(!b)return;try{b.focus({preventScroll:true})}catch(e){b.focus()}const sm=matchMedia('(prefers-reduced-motion: reduce)').matches;b.scrollIntoView({block:'center',behavior:sm?'auto':'smooth'})};
+// Screenreader: Ergebnis nach „Prüfen“ ansagen (eigener Live-Bereich, bleibt beim Neuzeichnen stehen)
+let liveT=0;
+const say=html=>{const el=$('#live');if(!el)return;clearTimeout(liveT);el.innerHTML='';if(html)liveT=setTimeout(()=>{el.innerHTML=html},150)};
+const say2=(ar,tr)=>lang==='ar'?` <span lang="ar" dir="rtl">${esc(ar)}</span>`:lang==='tr'?` <span lang="tr">${esc(tr)}</span>`:'';
+const sayRes=ok=>ok?'Richtig!'+say2('صح','Doğru'):'Leider falsch.'+say2('غلط','Yanlış');
+const saySol=(q,c)=>` Richtige Antwort${c.length>1?'en':''}: ${c.map(k=>esc(q[k])).join('; ')}`;
 const NEAR=()=>'Nicht ganz ✗'+(lang==='ar'?' مش مزبوط':lang==='tr'?' Tam değil':'');
 const fmt=(n,d=2)=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
 const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
 const rnd=(a,b,s=1)=>a+s*Math.floor(Math.random()*((b-a)/s+1));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function drawLang(){$('#lsw').innerHTML=[['de',FLAG.de+'DE'],['ar',FLAG.ar+'AR'],['tr',FLAG.tr+'TR']].map(([k,t])=>`<button type="button" data-l="${k}" aria-pressed="${lang===k}" title="${k==='de'?'Nur Deutsch':k==='ar'?'Deutsch + Arabisch':'Deutsch + Türkçe'}">${t}</button>`).join('');
-  $('#lsw').querySelectorAll('button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('lang2',lang);if(lang!=='de'){vlang=lang;store.set('vlang',vlang)}drawLang();route()})}
+  $('#lsw').querySelectorAll('button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('lang2',lang);if(lang!=='de'){vlang=lang;store.set('vlang',vlang)}drawLang();const nb=$('#lsw').querySelector(`[data-l="${lang}"]`);if(nb)nb.focus({preventScroll:true});route(true)})}
 const qid=q=>q.id;
 // Reads "1.421,72", "1421,72", "1421.72", "55.914", "1 421 €" the way a German user means it.
 function readNum(v){v=String(v).trim().replace(/\s|€|%/g,'');if(!v)return NaN;
@@ -594,7 +605,7 @@ function takeSessionFromUrl(){const h=location.hash;if(!/access_token=/.test(h))
 const PUBLIC_MODE=true;
 async function loadPublic(){
   const get=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Object.assign(new Error('load'),{status:r.status});return r.json()};
-  const [d,v]=await Promise.all([get('content/data.json?v=2026-12-29'),get('content/videos.json?v=2026-12-29')]);
+  const [d,v]=await Promise.all([get('content/data.json?v=2026-12-29b'),get('content/videos.json?v=2026-12-29')]);
   D=Array.isArray(d.subjects)?d.subjects:[];V={subjects:(v&&v.subjects)||{}};
   ACC.sub=true;ACC.devLimit=false;CASES=[];CASE_META_OK=false;window.__offline=false;saveOffline();drawWM();
 }
@@ -834,34 +845,51 @@ function about(){
 let Q=null;
 // explanation: German always (if available) + chosen 2nd language
 const qex=q=>`${q.ex_de?`<div class="expl" style="margin-top:8px">${esc(q.ex_de)}</div>`:''}${x2(q.ex,q.ex_tr,'l2x')}${lang==='de'&&!q.ex_de?`<div class="ar l2x">${esc(q.ex)}</div>`:''}`;
-function startQuiz(list,title,back){Q={list,i:0,score:0,title,back,answered:false};drawQ()}
-function drawQ(){
-  if(Q.i>=Q.list.length)return endQuiz();
+// Laufendes Quiz merken (sessionStorage, nur dieser Tab): übersteht Sprachwechsel und Neuladen, endet beim Verlassen der Seite #q-… / #exam / #wrong.
+const curHash=()=>location.hash.slice(1)||'home';
+function saveQ(){try{if(!Q)return sessionStorage.removeItem('tp_quiz');
+  sessionStorage.setItem('tp_quiz',JSON.stringify({h:Q.h,title:Q.title,back:Q.back,i:Q.i,score:Q.score,answered:Q.answered,sel:Q.sel,list:Q.list.map(x=>({id:x.id,s:x.sname?1:0,o:x.order||null}))}))}catch(e){}}
+function dropQ(){Q=null;saveQ()}
+function loadQ(h){try{const j=JSON.parse(sessionStorage.getItem('tp_quiz'));if(!j||j.h!==h||!Array.isArray(j.list)||!j.list.length)return null;
+  const all=new Map(allItems().map(x=>[x.id,x])),list=[];
+  for(const e of j.list){const a=all.get(e.id);if(!a)return null;const n=a.q.o.length;
+    const okO=Array.isArray(e.o)&&e.o.length===n&&a.q.o.every((_,k)=>e.o.includes(k));
+    list.push({q:a.q,id:a.id,sname:e.s?a.sname:undefined,order:okO?e.o:null})}
+  if(!Number.isInteger(j.i)||j.i<0||j.i>list.length||!Number.isInteger(j.score))return null;
+  return {h,list,i:j.i,score:j.score,title:String(j.title),back:/^#[a-z0-9-]*$/.test(j.back)?j.back:'#home',answered:['check','show'].includes(j.answered)?j.answered:false,sel:Array.isArray(j.sel)?j.sel.filter(Number.isInteger):[]}}catch(e){return null}}
+function startQuiz(list,title,back){Q={h:curHash(),list,i:0,score:0,title,back,answered:false,sel:[]};drawQ()}
+function drawQ(keep){
+  if(Q.i>=Q.list.length)return endQuiz(keep);
   const it=Q.list[Q.i],q=it.q;
   const order=it.order||(it.order=shuffle(q.o.map((_,k)=>k)));
   const multi=q.c.length>1;
   const hintTxt=multi?'Mehrere Antworten richtig'+(lang==='ar'?' · أكتر من جواب صح':lang==='tr'?' · Birden fazla doğru cevap':''):'Eine Antwort richtig'+(lang==='ar'?' · جواب واحد صح':lang==='tr'?' · Tek doğru cevap':'');
   app.innerHTML=`<div class="crumb"><a href="#home">Start</a> › ${esc(Q.title)}</div>
-  <div class="prog"><span>Frage ${Q.i+1} / ${Q.list.length}</span><span>${Q.score} richtig</span></div><div class="pbar"><i style="width:${Q.i/Q.list.length*100}%"></i></div>
+  <div class="prog"><span>Frage ${Q.i+1} / ${Q.list.length}</span><span id="qsc">${Q.score} richtig</span></div><div class="pbar"><i style="width:${Q.i/Q.list.length*100}%"></i></div>
   ${it.sname?`<div class="hint" style="font-weight:700">${esc(it.sname)}</div>`:''}
   <div class="qcard"><div class="hint">${hintTxt}</div><div class="q">${esc(q.q)}</div></div>
   <form id="qf">${order.map(k=>`<label class="opt" data-k="${k}"><input type="${multi?'checkbox':'radio'}" name="a" value="${k}"><span>${esc(q.o[k])}</span></label>`).join('')}
   <div id="fb"></div><div class="row"><button class="b y" id="go" type="submit">Prüfen</button><button class="b o" id="reveal" type="button">Antwort anzeigen</button><a class="b o" href="${Q.back}">Beenden</a></div></form>`;
-  $('#qf').onsubmit=e=>{e.preventDefault();if(Q.answered){Q.i++;Q.answered=false;return drawQ()}
-    const sel=[...app.querySelectorAll('input:checked')].map(x=>+x.value);if(!sel.length)return need($('#fb'),'Bitte wähle zuerst eine Antwort.','اختار جواب أول.','Önce bir cevap seç.');
-    const ok=sel.length===q.c.length&&sel.every(k=>q.c.includes(k));
-    app.querySelectorAll('.opt').forEach(l=>{const k=+l.dataset.k;l.querySelector('input').disabled=true;if(q.c.includes(k))l.classList.add('right');else if(sel.includes(k))l.classList.add('wrong')});
+  const boxes=()=>[...app.querySelectorAll('#qf input')];
+  // zeigt das Ergebnis an – nach dem Klick und beim Wiederherstellen (ohne erneut zu zählen)
+  const mark=()=>{const chk=Q.answered==='check',sel=Q.sel,ok=sel.length===q.c.length&&sel.every(k=>q.c.includes(k));
+    app.querySelectorAll('.opt').forEach(l=>{const k=+l.dataset.k;l.querySelector('input').disabled=true;if(q.c.includes(k))l.classList.add('right');else if(chk&&sel.includes(k))l.classList.add('wrong')});
+    $('#fb').innerHTML=chk?`<div class="fb ${ok?'ok':'no'}"><b>${ok?OK():NO()}</b>${qex(q)}</div>`
+      :`<div class="fb" style="background:#0F1D3A;border:1px solid var(--line)"><b>Richtige Antwort${q.c.length>1?'en':''}</b>${q.c.map(k=>`<div>✓ ${esc(q.o[k])}</div>`).join('')}${qex(q)}</div>`;
+    $('#reveal').hidden=true;$('#go').textContent=Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis';return ok};
+  boxes().forEach(x=>{x.checked=Q.sel.includes(+x.value);x.onchange=()=>{Q.sel=boxes().filter(y=>y.checked).map(y=>+y.value);saveQ()}});
+  $('#qf').onsubmit=e=>{e.preventDefault();if(Q.answered){Q.i++;Q.answered=false;Q.sel=[];return drawQ()}
+    const sel=boxes().filter(x=>x.checked).map(x=>+x.value);if(!sel.length)return need($('#fb'),'Bitte wähle zuerst eine Antwort.','اختار جواب أول.','Önce bir cevap seç.');
+    Q.sel=sel;Q.answered='check';const ok=mark();
     const st=stats[it.id]||{r:0,w:0};ok?st.r++:st.w++;st.last=ok;stats[it.id]=st;store.set('stats',stats);
-    if(ok)Q.score++;
-    $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?OK():NO()}</b>${qex(q)}</div>`;
-    Q.answered=true;$('#reveal').hidden=true;$('#go').textContent=Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis';showBtn($('#go'))};
-  $('#reveal').onclick=()=>{if(Q.answered)return;
-    app.querySelectorAll('.opt').forEach(l=>{const k=+l.dataset.k;l.querySelector('input').disabled=true;if(q.c.includes(k))l.classList.add('right')});
-    $('#fb').innerHTML=`<div class="fb" style="background:#0F1D3A;border:1px solid var(--line)"><b>Richtige Antwort${q.c.length>1?'en':''}</b>${q.c.map(k=>`<div>✓ ${esc(q.o[k])}</div>`).join('')}${qex(q)}</div>`;
-    Q.answered=true;$('#reveal').hidden=true;$('#go').textContent=Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis';showBtn($('#go'))};
-  scrollTo(0,0);
+    if(ok)Q.score++;$('#qsc').textContent=Q.score+' richtig';
+    saveQ();say(sayRes(ok)+(ok?'':saySol(q.o,q.c)));showBtn($('#go'))};
+  $('#reveal').onclick=()=>{if(Q.answered)return;Q.answered='show';mark();saveQ();say(saySol(q.o,q.c));showBtn($('#go'))};
+  if(Q.answered)mark();
+  saveQ();if(!keep){say('');scrollTo(0,0)}
 }
-function endQuiz(){
+function endQuiz(keep){
+  saveQ();if(!keep)say('');
   const p=Math.round(Q.score/Q.list.length*100),pass=p>=60;
   app.innerHTML=`<div class="crumb"><a href="#home">Start</a> › ${esc(Q.title)}</div><h1>Ergebnis</h1><section class="card xi" style="padding:20px">${ring(p)}<p style="font-weight:800;font-size:18px;margin:8px 0 0">${Q.score} von ${Q.list.length} richtig</p></section>
   <div class="res"><div><b>${Q.list.length}</b><small>Fragen</small></div><div><b style="color:var(--grn)">${Q.score}</b><small>Richtig</small></div><div><b style="color:var(--bad)">${Q.list.length-Q.score}</b><small>Falsch</small></div></div>
@@ -1007,7 +1035,7 @@ function calc(){
   $('#hintb').onclick=()=>{const el=$('#chint');el.innerHTML=el.innerHTML?'':hintHTML(cx.h)};
   $('#cf').onsubmit=e=>{e.preventDefault();const n=readNum($('#ans').value);if(isNaN(n))return need($('#cfb'),'Bitte gib zuerst eine Zahl ein.','اكتب رقم أول.','Önce bir sayı yaz.');lastAns=n;
     const ok=near(n,cur.a,dec);
-    const st=stats['calc#'+cur.k]||{r:0,w:0};ok?st.r++:st.w++;stats['calc#'+cur.k]=st;store.set('stats',stats);sol(ok)};
+    const st=stats['calc#'+cur.k]||{r:0,w:0};ok?st.r++:st.w++;stats['calc#'+cur.k]=st;store.set('stats',stats);sol(ok);say(sayRes(ok)+` Lösung: ${fmt(cur.a,dec)} ${esc(cur.u)}`)};
   $('#show').onclick=()=>{lastAns=null;sol(null)};$('#next').onclick=calc;
   scrollTo(0,0);
 }
@@ -1101,12 +1129,12 @@ async function caseRun(id){
     if(x.type==='mc'){
       const show=(ok,sel)=>{f.querySelectorAll('.opt').forEach(l=>{const k=+l.dataset.k;l.querySelector('input').disabled=true;if(x.c.includes(k))l.classList.add('right');else if(sel&&sel.includes(k))l.classList.add('wrong')});
         f.querySelector('.out').innerHTML=`<div class="fb ${ok===true?'ok':ok===false?'no':''}" style="${ok==null?'background:#0F1D3A;border:1px solid var(--line)':''}">${ok!=null?`<b>${ok?OK():NO()}</b>`:'<b>Richtige Antwort</b>'}<div class="expl" style="margin-top:8px">${esc(x.w)}</div>${x2(x.war,x.wtr,'l2x')}</div>`;f.querySelectorAll('button').forEach(b=>b.hidden=true)};
-      f.onsubmit=e=>{e.preventDefault();const sel=[...f.querySelectorAll('input:checked')].map(y=>+y.value);if(!sel.length)return need(f.querySelector('.out'),'Bitte wähle zuerst eine Antwort.','اختار جواب أول.','Önce bir cevap seç.');const ok=sel.length===x.c.length&&sel.every(k=>x.c.includes(k));CS.res[i]=ok;show(ok,sel);done()};
+      f.onsubmit=e=>{e.preventDefault();const sel=[...f.querySelectorAll('input:checked')].map(y=>+y.value);if(!sel.length)return need(f.querySelector('.out'),'Bitte wähle zuerst eine Antwort.','اختار جواب أول.','Önce bir cevap seç.');const ok=sel.length===x.c.length&&sel.every(k=>x.c.includes(k));CS.res[i]=ok;show(ok,sel);say(sayRes(ok)+(ok?'':saySol(x.o,x.c)));done()};
       f.querySelector('[data-show]').onclick=()=>{CS.res[i]=false;show(null);done()};
     }else{
       const X=x.h?{h:x.h,d:x.d}:null;const hb=f.querySelector('[data-hint]');if(hb)hb.onclick=()=>{const el=f.querySelector('.hout');el.innerHTML=el.innerHTML?'':hintHTML(X.h)};
       const show=(ok,mine)=>{f.querySelector('.hout').innerHTML='';f.querySelector('.out').innerHTML=solBox(ok,x.a,x.dec??2,x.u,x.w,x.s,x.war,x.wtr,mine,X&&X.d)};
-      f.onsubmit=e=>{e.preventDefault();const n=readNum(f.querySelector('input').value);if(isNaN(n))return need(f.querySelector('.out'),'Bitte gib zuerst eine Zahl ein.','اكتب رقم أول.','Önce bir sayı yaz.');const ok=near(n,x.a,x.dec??2);CS.res[i]=ok;show(ok,n);done()};
+      f.onsubmit=e=>{e.preventDefault();const n=readNum(f.querySelector('input').value);if(isNaN(n))return need(f.querySelector('.out'),'Bitte gib zuerst eine Zahl ein.','اكتب رقم أول.','Önce bir sayı yaz.');const ok=near(n,x.a,x.dec??2);CS.res[i]=ok;show(ok,n);say(sayRes(ok)+` Lösung: ${fmt(x.a,x.dec??2)} ${esc(x.u)}`);done()};
       f.querySelector('[data-show]').onclick=()=>{CS.res[i]=false;show(null);done()};
     }});
   $('#newcase').onclick=()=>caseRun(id);scrollTo(0,0);
@@ -1133,10 +1161,11 @@ function migrateProgressKeys(){
     M.qidV1={at:new Date().toISOString(),moved};store.set('migrations',M);
   }catch(e){/* never block the app; old data stays untouched in tp_stats_backup_v0 */}
 }
-function route(){
+function route(keep){
   if(!window.__booted)return;
-  const h=location.hash.slice(1)||'home';
-  if(h==='home')home();else if(h==='exam')exam();else if(h==='calc')calc();else if(h==='wrong')wrong();
+  const h=curHash();
+  if(Q&&Q.h!==h)dropQ();else if(!Q&&!(Q=loadQ(h)))saveQ();
+  if(Q)drawQ(keep===true);else if(h==='home')home();else if(h==='exam')exam();else if(h==='calc')calc();else if(h==='wrong')wrong();
   else if(h==='learn')learn();else if(h==='case')caseList();else if(h==='videos')videos();else if(h==='about')about();else if(h==='konto')konto();else if(h==='login')login();else if(h==='abo')abo();else if(h==='kontakt')kontakt();else if(['impressum','datenschutz','agb','widerrufsbelehrung'].includes(h))legal(h);else if(h==='kuendigen')kuendigen();else if(h==='widerrufen')widerrufen();
   else if(h.startsWith('case-'))caseList(h.slice(5));else if(h.startsWith('c-'))caseRun(h.slice(2));
   else if(h.startsWith('s-'))subject(h.slice(2));else if(h.startsWith('q-'))quizFor(h.slice(2));
@@ -1147,8 +1176,8 @@ function route(){
   app.insertAdjacentHTML('beforeend',legalBar());if(window.__offline)app.insertAdjacentHTML('afterbegin',offlineBar());
 }
 drawLang();
-addEventListener('hashchange',route);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===(location.hash||'#home')){e.preventDefault();route()}});
+addEventListener('hashchange',()=>route());
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===(location.hash||'#home')){e.preventDefault();dropQ();route()}});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 boot();
 }
