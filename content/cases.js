@@ -277,10 +277,10 @@ Aus Rechnungen für Tanken, Werkstatt und Funk hat sie ${fmt(v)} € Vorsteuer. 
       w:'Die Umsatzsteuer-Voranmeldung ist elektronisch bis zum 10. des Folgemonats abzugeben (§ 18 UStG).',
       war:'الإقرار المسبق لازم ينبعت إلكترونياً لحد يوم 10 من الشهر اللي بعده.',
       wtr:'Ön beyanname elektronik olarak takip eden ayın 10’una kadar verilmelidir.'},
-     {type:'mc',q:'Eine Krankenfahrt mit dem MIETWAGEN über 20 km – welcher Steuersatz?',o:['19 %','7 %','0 %','Hängt von der Krankenkasse ab'],c:[0],
-      w:'Mietwagen: immer 19 % – auch bei Krankenfahrten. Nur das Taxi bekommt bis 50 km bzw. innerorts 7 %.',
-      war:'الميتفاغن دايماً 19%، حتى رحلات المرضى. بس التاكسي بياخد 7% لحد 50 كم أو جوّا البلد.',
-      wtr:'Kiralık araç: her zaman %19 – hasta taşımada da. Sadece taksi 50 km’ye kadar veya şehir içinde %7 alır.'}
+     {type:'mc',q:'Eine Krankenfahrt mit dem MIETWAGEN über 20 km, ohne Vereinbarung mit einer Krankenkasse: Welcher Steuersatz gilt?',o:['19 %','7 %','0 %','Das entscheidet der Fahrgast'],c:[0],
+      w:'Mietwagen: grundsätzlich 19 %. Die 7 % (bis 50 km oder innerhalb der Gemeinde) gelten nach dem Gesetz nur für Taxis. Ausnahme: Gilt für die Krankenfahrt eine Vereinbarung mit der Krankenkasse, die genauso für Taxis gilt, bekommt auch der Mietwagen 7 %.',
+      war:'الميتفاغن بالأساس 19%. نسبة الـ 7% (لحد 50 كم أو جوّا البلدية) بالقانون بس للتاكسي. الاستثناء: إذا رحلة المريض حسب اتفاقية مع صندوق التأمين الصحي بتنطبق كمان على التاكسي، الميتفاغن كمان بياخد 7%.',
+      wtr:'Mietwagen: kural olarak %19. %7 (50 km’ye kadar veya belediye içinde) kanunda sadece taksiler içindir. İstisna: hasta taşıması, hastalık kasasıyla yapılan ve taksiler için de aynı şekilde geçerli olan bir anlaşmaya dayanıyorsa Mietwagen de %7 alır.'}
     ]}}
 }),
 ({}) => ({
