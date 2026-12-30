@@ -464,7 +464,7 @@ details.sec{max-width:900px}.toc,.tocb{max-width:900px}
 <nav class="nav" aria-label="Hauptmenü" data-tl="Hauptmenü"><div class="in" id="nav"></div><div class="side-foot dsk"><a class="promo" href="#exam"><b data-t="Prüfungssimulation">Prüfungssimulation</b><span data-t="Zwei Teile mit je 60 Minuten: Fragen, Fallstudien und Rechnen.">Zwei Teile mit je 60 Minuten: Fragen, Fallstudien und Rechnen.</span><i data-t="Jetzt starten →">Jetzt starten →</i></a><div class="side-links"><a href="#about" data-t="Über uns">Über uns</a><a href="#kontakt" data-t="Kontakt">Kontakt</a><a href="#impressum" data-t="Impressum">Impressum</a><a href="#datenschutz" data-t="Datenschutz">Datenschutz</a><a href="#agb" data-t="AGB">AGB</a></div></div></nav>
 <script src="legal.js?v=2026-12-15"></script>
 <script src="ui.js?v=2026-12-30b"></script>
-<script src="content/cases.js?v=2026-12-30a"></script>
+<script src="content/cases.js?v=2026-12-30b"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -704,7 +704,7 @@ function takeSessionFromUrl(){const h=location.hash;if(!/access_token=/.test(h))
 const PUBLIC_MODE=true;
 async function loadPublic(){
   const get=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Object.assign(new Error('load'),{status:r.status});return r.json()};
-  const [d,v]=await Promise.all([get('content/data.json?v=2026-12-30a'),get('content/videos.json?v=2026-12-29')]);
+  const [d,v]=await Promise.all([get('content/data.json?v=2026-12-30b'),get('content/videos.json?v=2026-12-29')]);
   D=Array.isArray(d.subjects)?d.subjects:[];V={subjects:(v&&v.subjects)||{}};
   ACC.sub=true;ACC.devLimit=false;CASES=[];CASE_META_OK=false;window.__offline=false;saveOffline();drawWM();
 }
@@ -1355,7 +1355,7 @@ async function caseRun(id,keep){
   const h0=location.hash,head=`<div class="crumb"><a href="#case">${tx('Fallstudien')}</a></div>`;
   const again=keep===true&&CS&&CS.c.id===id;let inst;if(!again){
   app.innerHTML=head+`<p class="hint">${tx('Lädt …')}</p>`;
-  try{inst=await caseApi({action:'get',id});if(!vInst(inst))throw {code:'invalid'}}catch(e){if(location.hash===h0)app.innerHTML=caseErr(e,head);return}
+  try{inst=await caseApi({action:'get',id});if(!vInst(inst))throw {code:'invalid'}}catch(e){if(location.hash===h0){app.innerHTML=caseErr(e,head);legalFoot()}return}
   if(location.hash!==h0)return}
   const c=again?CS.c:pickMeta(inst.meta);
   if(!again)CS={c,d:{story:inst.story,arStory:inst.arStory,trStory:inst.trStory,qs:inst.qs.map(pickQ)},res:{},st:{},val:{}};const d=CS.d;
@@ -1369,7 +1369,7 @@ async function caseRun(id,keep){
    <div class="row" style="align-items:center;margin-top:10px"><input type="text" inputmode="decimal" aria-label="${tx('Antwort')} ${i+1}" autocomplete="off"><b${LD}>${esc(x.u)}</b></div>
    <div class="hout"></div><div class="out"></div><div class="row"><button class="b y" type="submit">${tx('Prüfen')}</button>${x.h?`<button class="b o" type="button" data-hint>💡 ${tx('Lösungsansatz')}</button>`:''}<button class="b o" type="button" data-show>${tx('Lösung anzeigen')}</button></div></form>`).join('')}
   <div id="csum"></div>
-  <div class="row"><button class="b" type="button" id="newcase">${tx('Gleicher Fall, neue Zahlen')}</button><a class="b o" href="#case">${tx('Alle Fallstudien')}</a></div>`;
+  <div class="row"><button class="b" type="button" id="newcase">${tx('Gleicher Fall, neue Zahlen')}</button><a class="b o" href="#case">${tx('Alle Fallstudien')}</a></div>`;legalFoot();
   const done=()=>{const n=d.qs.length,k=Object.keys(CS.res).length;if(k<n)return;const r=Object.values(CS.res).filter(Boolean).length;
     stats['case#'+c.id]={last:r,n};store.set('stats',stats);
     $('#csum').innerHTML=`<div class="card" style="margin-top:14px;border:2px solid var(--yel)"><b style="font-size:18px">${tx('Ergebnis')}: ${tx('{a} von {b} richtig',{a:r,b:n})}</b>${p2(r===n?'ممتاز! حلّيت الحالة كاملة.':'راجع الحلول وجرّب نفس الحالة بأرقام جديدة.',r===n?'Harika! Vakayı tamamen çözdün.':'Çözümlere bak ve aynı vakayı yeni sayılarla tekrar dene.','margin:4px 0 0')}</div>`};
@@ -1439,11 +1439,13 @@ function route(keep){
   else if(h.startsWith('case-'))caseList(h.slice(5));else if(h.startsWith('c-'))caseRun(h.slice(2),keep===true);
   else if(h.startsWith('s-'))subject(h.slice(2),keep===true);else if(h.startsWith('q-'))quizFor(h.slice(2));
   else if(h.startsWith('v-'))vsubj(h.slice(2));
-  else if(h.startsWith('p-')){const [id,k]=h.slice(2).split('~');play(id,decodeURIComponent(k||''))}
+  else if(h.startsWith('p-')){const [id,k]=h.slice(2).split('~');let kk='';try{kk=decodeURIComponent(k||'')}catch(e){/* beschädigter Link: Videoliste des Fachs zeigen */}play(id,kk)}
   else home();
   nav();setTitle(h);
-  app.insertAdjacentHTML('beforeend',legalBar());if(window.__offline)app.insertAdjacentHTML('afterbegin',offlineBar());
+  legalFoot();if(window.__offline)app.insertAdjacentHTML('afterbegin',offlineBar());
 }
+// Impressum, Kündigung, Widerruf: Fallstudien laden asynchron und zeichnen sich nach route() neu, darum rufen sie das selbst auf.
+function legalFoot(){if(!app.querySelector('.lbar'))app.insertAdjacentHTML('beforeend',legalBar())}
 drawLang();
 const setHH=()=>{const t=document.querySelector('.top');if(t)document.documentElement.style.setProperty('--hh',t.offsetHeight+8+'px')};setHH();addEventListener('resize',setHH);
 addEventListener('hashchange',()=>route());
