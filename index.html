@@ -4,13 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taxi Fachkunde – Lern-App Taxi &amp; Mietwagen</title>
+<meta name="description" content="Lern-App für die Fachkundeprüfung Taxi und Mietwagen: Kapitel, Übungsfragen, Prüfungssimulation, Rechentrainer und Fallstudien. Mit Hilfe auf Arabisch und Türkisch.">
+<!-- Bei eigener Domain hier, in robots.txt und in sitemap.xml die Adresse ändern -->
+<link rel="canonical" href="https://ahmadmosis.github.io/tf-114c9d61/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Taxi Fachkunde">
+<meta property="og:title" content="Taxi Fachkunde – Lern-App Taxi &amp; Mietwagen">
+<meta property="og:description" content="Lern-App für die Fachkundeprüfung Taxi und Mietwagen: Kapitel, Übungsfragen, Prüfungssimulation, Rechentrainer und Fallstudien. Mit Hilfe auf Arabisch und Türkisch.">
+<meta property="og:url" content="https://ahmadmosis.github.io/tf-114c9d61/">
+<meta property="og:image" content="https://ahmadmosis.github.io/tf-114c9d61/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taxi Fachkunde: Lern-App für die Fachkundeprüfung Taxi und Mietwagen">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Lern-App zur Fachkundeprüfung für Taxi- und Mietwagenunternehmer mit Erklärungen auf Deutsch und Arabisch, Quizfragen, Prüfungssimulation, Rechentrainer und Video-Lektionen. Dunkelblaue Kopfzeile, große farbige 3D-Kacheln und eine Navigationsleiste unten, wie eine mobile Lern-App.">
 <meta name="theme-color" content="#0B1630">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vichknuruilztkyqqmcm.supabase.co; media-src 'self' https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -335,6 +350,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;outli
 .qt a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;border-radius:16px;text-decoration:none;color:#fff;font-weight:700;font-size:14px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);text-align:center;padding:8px}
 .qt a svg{width:28px;height:28px;color:#DDE4F3}.qt a.gold svg{color:var(--gold)}
 .qt a:hover{border-color:var(--gold)}
+.qt.q4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.qt.q4 a{min-height:84px;font-size:13px;text-align:center;padding:8px 2px;overflow-wrap:anywhere}
+.prac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.prac a{display:flex;flex-direction:column;gap:3px;min-height:124px;padding:14px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--gold);box-shadow:var(--sh)}
+.prac svg{width:30px;height:30px;color:var(--gold);margin-bottom:4px}.prac b{font-size:16.5px;line-height:1.25;overflow-wrap:break-word}.prac small{font-size:13px;color:var(--mute);line-height:1.4}
+html[lang=ar] .prac b{line-height:1.5}
 .taxibg{margin:16px -16px 0;height:150px;position:relative;overflow:hidden;background:radial-gradient(400px 140px at 50% 100%,rgba(242,182,48,.18),transparent 70%)}
 .taxibg .taxi{position:absolute;right:-30px;bottom:-14px;width:300px;opacity:.95}
 /* bottom nav */
@@ -443,7 +463,7 @@ details.sec{max-width:900px}.toc,.tocb{max-width:900px}
 <div id="wm" aria-hidden="true"></div>
 <nav class="nav" aria-label="Hauptmenü" data-tl="Hauptmenü"><div class="in" id="nav"></div><div class="side-foot dsk"><a class="promo" href="#exam"><b data-t="Prüfungssimulation">Prüfungssimulation</b><span data-t="Zwei Teile mit je 60 Minuten: Fragen, Fallstudien und Rechnen.">Zwei Teile mit je 60 Minuten: Fragen, Fallstudien und Rechnen.</span><i data-t="Jetzt starten →">Jetzt starten →</i></a><div class="side-links"><a href="#about" data-t="Über uns">Über uns</a><a href="#kontakt" data-t="Kontakt">Kontakt</a><a href="#impressum" data-t="Impressum">Impressum</a><a href="#datenschutz" data-t="Datenschutz">Datenschutz</a><a href="#agb" data-t="AGB">AGB</a></div></div></nav>
 <script src="legal.js?v=2026-12-15"></script>
-<script src="ui.js?v=2026-12-30a"></script>
+<script src="ui.js?v=2026-12-30b"></script>
 <script src="content/cases.js?v=2026-12-30a"></script>
 <script>
 {
@@ -557,12 +577,14 @@ function home(){
    <li>${I.q}<span><b><bdi dir="ltr">${done} / ${tot}</bdi></b> ${tx('Fragen')}</span></li>
    <li>${I.exam}<span><b>${nEx}</b> ${tx('Prüfungen')}</span></li></ul></section>
   <a class="golden" href="#s-${last.id}">${I.play}<span><b>${tx('Weiter lernen')}</b><small>${tx('Fach')}: ${dt(last.de)}</small></span></a>
-  <div class="qt">
+  <div class="prac">
+   <a href="#case">${I.case}<b>${tx('Fallstudien')}</b><small>${tx('{n} Fälle aus der Praxis',{n:nCases})}</small></a>
+   <a href="#calc">${I.calc}<b>${tx('Rechentrainer')}</b><small>${tx('{n} Aufgabentypen',{n:GN.length})}</small></a>
+  </div>
+  <div class="qt q4">
    <a href="#learn" class="gold">${I.book}${tx('Fächer')}</a>
    <a href="#exam" class="gold">${I.exam}${tx('Prüfung')}</a>
    <a href="#videos" class="gold">${I.video}${tx('Videos')}</a>
-   <a href="#case">${I.case}${tx('Fallstudien')}</a>
-   <a href="#calc">${I.calc}${tx('Rechnen')}</a>
    <a href="#wrong">${I.star}${tx('Fehler')}${nWrong?` (${nWrong})`:''}</a>
   </div>
   <div class="taxibg">${TAXI}</div>
@@ -583,7 +605,7 @@ function home(){
    <a class="act" href="#learn"><span class="bg">${I.book}</span><b>${tx('Lernen')}</b><small>${D.length} ${tx('Fächer')}</small></a>
    <a class="act" href="#videos"><span class="bg">${I.video}</span><b>${tx('Videos')}</b><small>${vids.length} ${tx('Kapitel')} · DE · AR · TR</small></a>
    <a class="act feat" href="#case"><span class="bg">${I.case}</span><b>${tx('Fallstudien')}</b><small>${tx('{n} Fälle aus der Praxis',{n:nCases})}</small></a>
-   <a class="act" href="#calc"><span class="bg">${I.calc}</span><b>${tx('Rechnen')}</b><small>${tx('{n} Aufgabentypen',{n:GN.length})}</small></a>
+   <a class="act feat" href="#calc"><span class="bg">${I.calc}</span><b>${tx('Rechentrainer')}</b><small>${tx('{n} Aufgabentypen',{n:GN.length})}</small></a>
   </div>
   <div class="dgrid"><section><div class="sech"><h2>${tx('Deine Fächer')}</h2><a href="#learn">${tx('Alle ansehen →')}</a></div>
    <div class="sgrid">${D.map((s,i)=>{const t=subjStats(s);return `<a class="sc" href="#s-${s.id}"><span class="h">${subjIcon(s)}<span class="n">${i+1}</span><span><b${LD}>${esc(s.de)}</b><br>${h2(s.ar,s.tr)}</span></span><span class="meta"><span>${tx('{a} Kapitel · {b} Fragen',{a:s.sections.length,b:t.n})}</span><span>${t.pct}%</span></span><span class="trk"><i style="width:${t.pct}%"></i></span></a>`}).join('')}</div></section>
@@ -1394,6 +1416,15 @@ function migrateProgressKeys(){
     M.qidV1={at:new Date().toISOString(),moved};store.set('migrations',M);
   }catch(e){/* never block the app; old data stays untouched in tp_stats_backup_v0 */}
 }
+// Eigener Seitentitel je Seite (Browser-Tab, Verlauf, Screenreader)
+const TITLE0=document.title,TITLES={learn:'Lernen',videos:'Videos',exam:'Prüfungssimulation',calc:'Rechentrainer',case:'Fallstudien',wrong:'Fehler wiederholen',konto:'Konto',login:'Anmelden',about:'Über uns',kontakt:'Kontakt'};
+const TITLES_DE={impressum:'Impressum',datenschutz:'Datenschutz',agb:'AGB',widerrufsbelehrung:'Widerrufsbelehrung',abo:'Abo & Preise',kuendigen:'Verträge hier kündigen',widerrufen:'Vertrag widerrufen'};
+function setTitle(h){
+  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:'',m=/^(s|q|v|p|case|c)-([^~]+)/.exec(h);
+  let t=own(TITLES,h)?tx(TITLES[h]):own(TITLES_DE,h);
+  if(!t&&m){const x=(m[1]==='c'?CASES:D).find(y=>y.id===m[2]);if(x){const k={q:'Quiz',v:'Videos',p:'Videos',case:'Fallstudien',c:'Fallstudie'}[m[1]];t=(x.t||x.de)+(k?' – '+tx(k):'')}}
+  document.title=t?t+' · Taxi Fachkunde':TITLE0;
+}
 function route(keep){
   if(!window.__booted)return;
   const h=curHash();
@@ -1410,7 +1441,7 @@ function route(keep){
   else if(h.startsWith('v-'))vsubj(h.slice(2));
   else if(h.startsWith('p-')){const [id,k]=h.slice(2).split('~');play(id,decodeURIComponent(k||''))}
   else home();
-  nav();
+  nav();setTitle(h);
   app.insertAdjacentHTML('beforeend',legalBar());if(window.__offline)app.insertAdjacentHTML('afterbegin',offlineBar());
 }
 drawLang();
