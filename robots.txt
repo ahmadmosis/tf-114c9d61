@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmadmosis.github.io/tf-114c9d61/sitemap.xml
