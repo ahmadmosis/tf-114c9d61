@@ -291,6 +291,18 @@ a{color:inherit}.l2,.hint,.note,.crumb{color:var(--mute)}
 /* lange deutsche Wörter (z. B. Unbedenklichkeitsbescheinigungen) auf schmalen Handys umbrechen */
 .q,.opt span,.expl,.fb{overflow-wrap:break-word;min-width:0}
 @media (max-width:420px){.q,.opt span{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:12 5 5}}
+.xbar{position:sticky;top:var(--hh,58px);z-index:4;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0B1630;border:1px solid var(--line);border-radius:14px;padding:10px 14px;color:#DDE4F3}
+.xt{display:inline-flex;align-items:center;gap:6px;font-size:18px;font-variant-numeric:tabular-nums;color:#fff}.xt svg{width:18px;height:18px}.xt.low{color:var(--gold2)}
+.xrule{text-align:start;background:#0F1D3A;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 16px}.xrule ol{margin:8px 0;padding-inline-start:20px;display:grid;gap:8px}.xrule .l2,.xl .l2{display:block}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-top:12px}.xgrid button{min-height:46px;border-radius:10px;border:1px solid #4A66A0;background:transparent;color:#DDE4F3;font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.xgrid button.on{background:#1A3061;border-color:var(--blue);color:#fff}.xgrid button[aria-current]{outline:2px solid var(--gold);outline-offset:1px}
+.xconf{margin-top:14px;border:2px solid var(--gold)}.b:disabled{opacity:.45;cursor:default}
+.pass.mid{background:#2A2412;border-color:#7A5A1F}.pass.mid .dot{background:var(--gold);color:var(--goldink)}.pass .l2{display:block}
+.xpart{margin-bottom:16px}.xpart .pbar{margin-bottom:4px}.xpart .l2{display:block}.xpart small,.xweak small,.xsum+small{color:var(--mute);display:block}.pbar.low i{background:var(--bad)}
+.xsum{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:12px;font-size:18px;color:#fff}.xsum .l2{display:block;font-size:14px}
+.xweak,.xrev{margin-bottom:10px}.xrev summary{line-height:1.45}.xrev .g,.xans .g{color:var(--grn)}.xrev .r,.xans .r{color:var(--bad)}.xans{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;font-weight:600}
+.xok>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#B4C0DA;font-weight:700}.xok>summary::before{content:"▸";margin-inline-end:8px}.xok[open]>summary::before{content:"▾"}
+@media (min-width:1000px){.xbar{top:var(--hh,72px)}}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .fb{background:#10274D;border:1px solid #2A4479}.fb.ok{background:#0F3A2A;border-color:#1F7A4D}.fb.no{background:#3A1A24;border-color:#7A2F3D}
 .fb.ok>b{color:var(--grn)}.fb.no>b{color:var(--bad)}
@@ -384,7 +396,7 @@ main{border-top-left-radius:0}
 <main id="app"><p>Lädt …</p></main>
 <div id="live" class="vh" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="wm" aria-hidden="true"></div>
-<nav class="nav" aria-label="Hauptmenü"><div class="in" id="nav"></div><div class="side-foot dsk"><a class="promo" href="#exam"><b>Prüfungssimulation</b><span>40 Übungsfragen aus allen Fächern. Teste, wo du stehst.</span><i>Jetzt starten →</i></a><div class="side-links"><a href="#about">Über uns</a><a href="#kontakt">Kontakt</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#agb">AGB</a></div></div></nav>
+<nav class="nav" aria-label="Hauptmenü"><div class="in" id="nav"></div><div class="side-foot dsk"><a class="promo" href="#exam"><b>Prüfungssimulation</b><span>Zwei Teile mit je 60 Minuten: Fragen, Fallstudien und Rechnen.</span><i>Jetzt starten →</i></a><div class="side-links"><a href="#about">Über uns</a><a href="#kontakt">Kontakt</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#agb">AGB</a></div></div></nav>
 <script src="legal.js?v=2026-12-15"></script>
 <script src="content/cases.js?v=2026-12-29"></script>
 <script>
@@ -845,7 +857,7 @@ function about(){
 let Q=null;
 // explanation: German always (if available) + chosen 2nd language
 const qex=q=>`${q.ex_de?`<div class="expl" style="margin-top:8px">${esc(q.ex_de)}</div>`:''}${x2(q.ex,q.ex_tr,'l2x')}${lang==='de'&&!q.ex_de?`<div class="ar l2x">${esc(q.ex)}</div>`:''}`;
-// Laufendes Quiz merken (sessionStorage, nur dieser Tab): übersteht Sprachwechsel und Neuladen, endet beim Verlassen der Seite #q-… / #exam / #wrong.
+// Laufendes Quiz merken (sessionStorage, nur dieser Tab): übersteht Sprachwechsel und Neuladen, endet beim Verlassen der Seite #q-… / #wrong. Die Prüfungssimulation hat ihren eigenen Speicher (tp_examrun).
 const curHash=()=>location.hash.slice(1)||'home';
 function saveQ(){try{if(!Q)return sessionStorage.removeItem('tp_quiz');
   sessionStorage.setItem('tp_quiz',JSON.stringify({h:Q.h,title:Q.title,back:Q.back,i:Q.i,score:Q.score,answered:Q.answered,sel:Q.sel,list:Q.list.map(x=>({id:x.id,s:x.sname?1:0,o:x.order||null}))}))}catch(e){}}
@@ -900,17 +912,165 @@ function endQuiz(keep){
 }
 function allItems(){const a=[];D.forEach(s=>s.quiz.forEach(q=>a.push({q,id:qid(q),sname:s.de})));return a}
 function quizFor(id){const s=D.find(x=>x.id===id);if(!s)return home();if(s.locked)return lockedSubject(s,'quiz');startQuiz(shuffle(s.quiz.map(q=>({q,id:qid(q)}))),s.de,'#s-'+id)}
-function exam(){
-  const total0=D.reduce((a,s)=>a+s.quiz.length,0);
-  app.innerHTML=`<section class="card xi"><div class="ico">${svg('<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M8.5 10l1.5 1.5 3-3M8.5 15.5l1.5 1.5 3-3M15 10h1.5M15 15.5h1.5"/>')}</div><h1>Fachkunde<br>Prüfungssimulation</h1>${h2('امتحان تجريبي متل الحقيقي','Gerçeğe benzer deneme sınavı')}
-  <ul class="xl"><li>${I.layers}<span>40 Fragen aus allen ${ACC.sub?'':'freigeschalteten '}Fächern</span></li><li>${I.clock}<span>Max. 60 Minuten – lass dir Zeit</span></li><li>${I.trophy}<span>Ziel: mindestens 60 % richtig</span></li></ul>
+// ---------- Prüfungssimulation: zwei schriftliche Teile, Uhr, Lösungen erst am Ende ----------
+// Aufbau, Gewichtung und Bestehen nach § 4 PBZugV: Fragen 40 % (60 P.), Übungen/Fallstudien 35 % (52,5 P.), mündlich 25 % (37,5 P.).
+const XR={min:60,p1:60,p2:52.5,oral:37.5,total:150,pass:90,part:.5,n1:40,cases:2,calcs:4};
+const XSUBJ={ust:'kaufmaennisch',afa:'kaufmaennisch',verkauf:'kaufmaennisch'}; // übrige Rechenaufgaben: kostenrechnung
+const XCALC=()=>GN.filter(k=>k!=='ausland'); // Auslandsfahrt rechnet immer mit 7 % – nicht in der Prüfung
+let X=null,xTick=0,xSaid=0;
+const saveX=()=>store.set('examrun',X);
+function dropX(){X=null;clearInterval(xTick);try{localStorage.removeItem('tp_examrun')}catch(e){}}
+function loadX(){const j=store.get('examrun',null);if(!j||j.v!==1||!['t1','mid','t2','done'].includes(j.phase)||!Array.isArray(j.t1)||!Array.isArray(j.t2))return null;
+  if(j.phase==='done'&&Date.now()-j.fin>864e5)return null;
+  const all=new Map(allItems().map(x=>[x.id,x]));
+  if(!j.t1.length||!j.t1.every(e=>all.has(e.id)&&Array.isArray(e.o)&&e.o.length===all.get(e.id).q.o.length))return null;
+  if(!j.t2.length||!j.t2.every(e=>e&&Array.isArray(e.qs)&&e.qs.length&&e.qs.every(vQ)))return null;
+  return j}
+const xItem=e=>{for(const s of D)for(const q of s.quiz)if(q.id===e.id)return {q,s};return null};
+const xParts=()=>X.phase==='t1'?X.t1:X.t2;
+const xAnswered=e=>e.qs?e.qs.every((_,k)=>xHas(e.a[k])):xHas(e.a);
+const xHas=a=>Array.isArray(a)?a.length>0:typeof a==='string'&&!isNaN(readNum(a));
+const xClock=()=>{const s=Math.max(0,Math.ceil((X.end-Date.now())/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const mcOk=(sel,c)=>Array.isArray(sel)&&sel.length===c.length&&sel.every(k=>c.includes(k));
+
+async function examGo(){
+  const all=D.filter(s=>s.quiz.length),total=all.reduce((a,s)=>a+s.quiz.length,0),pick=[];
+  all.forEach(s=>{const n=Math.max(2,Math.round(s.quiz.length/total*XR.n1));pick.push(...shuffle(s.quiz).slice(0,n))});
+  const t1=shuffle(pick).slice(0,XR.n1).map(q=>({id:qid(q),o:shuffle(q.o.map((_,k)=>k)),a:[]}));
+  const t2=[];
+  if(ACC.sub)try{await ensureCaseMeta();
+    const used=new Set();for(const kind of [c=>c.kind!=='law',()=>true]){const c=shuffle(CASES).find(c=>kind(c)&&!used.has(c.subj));if(!c)continue;
+      const d=await caseApi({action:'get',id:c.id});if(!vInst(d))continue;used.add(c.subj);
+      t2.push({k:'case',subj:d.meta.subj,t:d.meta.t,story:d.story,ar:d.arStory,tr:d.trStory,qs:d.qs.map(pickQ).map(x=>x.type==='mc'?{...x,ord:shuffle(x.o.map((_,k)=>k))}:x),a:{}})}}catch(e){/* ohne Fallstudien: nur Rechenaufgaben */}
+  const nc=XR.calcs+(XR.cases-t2.length)*3;
+  shuffle(XCALC()).slice(0,nc).forEach(k=>{let g=G[k]();while(g.a<0)g=G[k]();const cx=CX[k]||{};
+    t2.push({k:'calc',g:k,subj:XSUBJ[k]||'kostenrechnung',t:g.t,qs:[{type:'num',q:g.q,a:g.a,u:g.u,dec:g.dec??2,s:g.s,w:W[k]||'',war:g.x||'',wtr:WT[k]||'',d:g.s.length===1&&cx.d1?cx.d1:cx.d}],a:{}})});
+  store.set('exams',store.get('exams',0)+1);xSaid=0;
+  X={v:1,phase:'t1',i:0,end:Date.now()+XR.min*6e4,t1,t2,auto:{}};saveX();if(curHash()==='exam')exam();
+}
+// Zeit abgelaufen? Teil automatisch abgeben (auch wenn die App zwischendurch zu war).
+function xExpire(){if(X&&(X.phase==='t1'||X.phase==='t2')&&Date.now()>=X.end){X.auto[X.phase]=true;xSubmit();return true}return false}
+function xSubmit(){
+  if(X.phase==='t1'){X.phase='mid';X.i=0}
+  else{X.phase='done';X.fin=Date.now();
+    // Lernfortschritt erst jetzt speichern, damit während der Prüfung nichts verraten wird
+    X.t1.forEach(e=>{if(!xHas(e.a))return;const ok=mcOk(e.a,xItem(e).q.c),st=stats[e.id]||{r:0,w:0};ok?st.r++:st.w++;st.last=ok;stats[e.id]=st});
+    X.t2.forEach(e=>{if(e.k!=='calc'||!xHas(e.a[0]))return;const st=stats['calc#'+e.g]||{r:0,w:0};xRight(e,0)?st.r++:st.w++;stats['calc#'+e.g]=st});
+    store.set('stats',stats)}
+  saveX()}
+const xRight=(e,k)=>{const x=e.qs[k],a=e.a[k];return x.type==='mc'?mcOk(a,x.c):xHas(a)&&near(readNum(a),x.a,x.dec??2)};
+function xRun(){clearInterval(xTick);xTick=setInterval(()=>{
+  if(!X||!(X.phase==='t1'||X.phase==='t2')||curHash()!=='exam'){clearInterval(xTick);return}
+  if(xExpire()){clearInterval(xTick);exam();say(X.phase==='mid'?'Die Zeit ist um. Teil 1 wurde abgegeben.'+say2('خلص الوقت. تسلّم القسم الأول.','Süre doldu. 1. bölüm teslim edildi.'):'Die Zeit ist um. Die Prüfung wurde abgegeben.'+say2('خلص الوقت. تسلّم الامتحان.','Süre doldu. Sınav teslim edildi.'));return}
+  const el=$('#xt');if(el){el.textContent=xClock();el.parentNode.classList.toggle('low',X.end-Date.now()<3e5)}
+  const m=Math.ceil((X.end-Date.now())/6e4),mark=[10,5,1].find(v=>m===v);if(mark&&xSaid!==mark){xSaid=mark;say(`Noch ${mark} Minute${mark>1?'n':''}.`+say2(`باقي ${mark} دقايق.`,`${mark} dakika kaldı.`))}
+},500)}
+
+function exam(keep){
+  clearInterval(xTick);if(!X)X=loadX();
+  if(X)xExpire();
+  if(!X)return examStart();
+  if(X.phase==='mid')return examMid(keep);
+  if(X.phase==='done')return examResult(keep);
+  examTask(keep);xRun();
+}
+const XI=svg('<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M8.5 10l1.5 1.5 3-3M8.5 15.5l1.5 1.5 3-3M15 10h1.5M15 15.5h1.5"/>');
+const xli=(ic,de,ar,tr)=>`<li>${ic}<span>${de}${h2(ar,tr)}</span></li>`;
+function examStart(){
+  const n1=Math.min(XR.n1,D.reduce((a,s)=>a+s.quiz.length,0));
+  app.innerHTML=`<section class="card xi"><div class="ico">${XI}</div><h1>Prüfungssimulation</h1>${h2('امتحان تجريبي بقسمين مع وقت','İki bölümlü, süreli deneme sınavı')}
+  <ul class="xl">
+   ${xli(I.layers,`<b>Teil 1:</b> ${n1} Fragen · ${XR.min} Minuten · 60 Punkte`,`القسم الأول: ${n1} سؤال · ${XR.min} دقيقة · 60 نقطة`,`1. bölüm: ${n1} soru · ${XR.min} dakika · 60 puan`)}
+   ${xli(I.exam,`<b>Teil 2:</b> ${ACC.sub?'Fallstudien und Rechenaufgaben':'Rechenaufgaben'} · ${XR.min} Minuten · 52,5 Punkte`,`القسم الثاني: ${ACC.sub?'دراسات حالة ومسائل حساب':'مسائل حساب'} · ${XR.min} دقيقة · 52,5 نقطة`,`2. bölüm: ${ACC.sub?'vaka çalışmaları ve hesap soruları':'hesap soruları'} · ${XR.min} dakika · 52,5 puan`)}
+   ${xli(I.clock,'Die Uhr läuft weiter, auch wenn du die App schließt. Lösungen siehst du erst am Ende.','الوقت بيضل ماشي حتى لو سكّرت التطبيق. الحلول بتشوفها بس بالآخر.','Uygulamayı kapatsan bile süre işler. Çözümleri ancak sonunda görürsün.')}
+  </ul>
+  <div class="xrule"><b>So bestehst du</b>${h2('كيف بتنجح','Nasıl geçersin')}
+   <ol><li>Mindestens <b>50 %</b> in jedem Teil. Sonst ist die Prüfung nicht bestanden.${h2('على الأقل 50% بكل قسم، وإلا بترسب.','Her bölümde en az %50. Yoksa sınavı geçemezsin.')}</li>
+   <li>Mindestens <b>60 %</b> insgesamt: <b>90 von 150 Punkten</b>.${h2('على الأقل 60% بالمجموع: 90 من 150 نقطة.','Toplamda en az %60: 150 puanın 90’ı.')}</li>
+   <li>Weniger als 90 Punkte, aber beide Teile ab 50 %? Dann folgt bei der IHK die <b>mündliche Prüfung</b> (37,5 Punkte).${h2('أقل من 90 نقطة، بس القسمين 50% أو أكتر؟ عندها بيكون في امتحان شفهي بالـ IHK (37,5 نقطة).','90 puanın altında ama iki bölüm de en az %50 mi? O zaman IHK’da sözlü sınav yapılır (37,5 puan).')}</li></ol>
+   <p class="hint">Regel nach § 4 PBZugV. Die mündliche Prüfung gibt es hier nicht. Bei der IHK kommen in Teil 1 auch kurze offene Fragen vor. Diese Übung ist unabhängig von der IHK.</p>
+   ${p2('القاعدة حسب § 4 PBZugV. الامتحان الشفهي مش موجود هون. وبالـ IHK في كمان أسئلة قصيرة بتكتب جوابها بإيدك.','Kural § 4 PBZugV’ye göredir. Sözlü sınav burada yoktur. IHK’da kısa yazılı cevap soruları da vardır.','font-size:14px')}</div>
   ${ACC.sub?'':'<p class="hint">Kostenlos: nur Fragen aus Fach 1. Alle Fächer mit Premium.</p>'}<button class="b y" id="xgo" type="button" style="width:100%;min-height:58px;font-size:18px">${I.play} Prüfung starten</button></section>`;
-  $('#xgo').onclick=()=>{store.set('exams',store.get('exams',0)+1);examGo()};scrollTo(0,0);
+  $('#xgo').onclick=e=>{e.currentTarget.disabled=true;examGo()};scrollTo(0,0);
 }
-function examGo(){
-  const total=D.reduce((a,s)=>a+s.quiz.length,0);const pick=[];D.forEach(s=>{const n=Math.max(2,Math.round(s.quiz.length/total*40));pick.push(...shuffle(s.quiz.map(q=>({q,id:qid(q),sname:s.de}))).slice(0,n))});
-  startQuiz(shuffle(pick).slice(0,40),'Prüfungssimulation','#home');
+function examTask(keep){
+  const L=xParts(),p1=X.phase==='t1',n=L.length;if(!(X.i>=0&&X.i<n))X.i=0;const e=L[X.i];
+  const mcF=(q,opts,ord,c,sel,k)=>`${ord.map(o=>`<label class="opt"><input type="${c.length>1?'checkbox':'radio'}" name="x${k}" data-k="${k}" value="${o}"${sel&&sel.includes(o)?' checked':''}><span>${esc(opts[o])}</span></label>`).join('')}`;
+  const multi=c=>c.length>1?'Mehrere Antworten richtig'+(lang==='ar'?' · أكتر من جواب صح':lang==='tr'?' · Birden fazla doğru cevap':''):'Eine Antwort richtig'+(lang==='ar'?' · جواب واحد صح':lang==='tr'?' · Tek doğru cevap':'');
+  const numF=(x,k)=>`<div class="row" style="align-items:center;margin-top:10px"><input type="text" inputmode="decimal" data-k="${k}" aria-label="Antwort" autocomplete="off" value="${esc(e.a[k]||'')}"><b>${esc(x.u)}</b></div><div class="nerr"></div>`;
+  let body;
+  if(p1){const {q,s}=xItem(e);body=`<div class="hint" style="font-weight:700">${esc(s.de)}</div><div class="qcard"><div class="hint">${multi(q.c)}</div><div class="q">${esc(q.q)}</div></div>${mcF(q.q,q.o,e.o,q.c,e.a,0)}`}
+  else if(e.k==='calc')body=`<div class="qcard"><div class="hint">Rechenaufgabe · ${esc(e.t)}</div><div class="q">${esc(e.qs[0].q)}</div></div>${numF(e.qs[0],0)}`;
+  else body=`<article class="qcard"><div class="hint">Fallstudie · ${esc(e.t)}</div><div class="story">${esc(e.story)}</div></article>${e.qs.map((x,k)=>`<div class="card cq mc" role="group" aria-labelledby="xq${k}" style="margin-top:12px"><b id="xq${k}">${k+1}. ${esc(x.q)}</b>${x.type==='mc'?`<div class="hint" style="margin-top:4px">${multi(x.c)}</div>${mcF(x.q,x.o,x.ord||x.o.map((_,j)=>j),x.c,e.a[k],k)}`:numF(x,k)}</div>`).join('')}`;
+  app.innerHTML=`<div class="xbar"><span><b>Teil ${p1?1:2}</b> · ${p1?'Frage':'Aufgabe'} ${X.i+1} / ${n}</span><span class="xt${X.end-Date.now()<3e5?' low':''}">${I.clock}<span class="vh">Restzeit</span><b id="xt" role="timer">${xClock()}</b></span></div>
+  <div class="pbar" style="margin-top:12px"><i id="xpb"></i></div>
+  <form id="xf">${body}<div class="row"><button class="b o" type="button" id="xprev"${X.i?'':' disabled'}>Zurück</button>${X.i+1<n?'<button class="b y" type="submit" id="xnext">Weiter</button>':`<button class="b y" type="submit" id="xnext">Teil ${p1?1:2} abgeben</button>`}</div></form>
+  <div id="xask"></div>
+  <details class="card" id="xov" style="margin-top:16px"><summary><b>Übersicht</b> · <span id="xcnt"></span>${h2('نظرة عامة','Genel bakış')}</summary><div class="xgrid"></div>
+   <div class="row"><button class="b o" type="button" id="xend">Teil ${p1?1:2} abgeben</button><button class="b o" type="button" id="xstop">Prüfung abbrechen</button></div></details>`;
+  const over=()=>{const a=L.filter(xAnswered).length;$('#xcnt').textContent=`${a} von ${n} beantwortet`;$('#xpb').style.width=a/n*100+'%';
+    $('.xgrid').innerHTML=L.map((x,j)=>`<button type="button" data-j="${j}" class="${xAnswered(x)?'on':''}"${j===X.i?' aria-current="step"':''} aria-label="${p1?'Frage':'Aufgabe'} ${j+1}, ${xAnswered(x)?'beantwortet':'offen'}">${j+1}</button>`).join('');
+    app.querySelectorAll('.xgrid button').forEach(b=>b.onclick=()=>go(+b.dataset.j))};
+  const go=j=>{X.i=j;saveX();exam()};
+  app.querySelectorAll('#xf input').forEach(inp=>{const k=+inp.dataset.k;
+    if(inp.type==='text'){inp.oninput=()=>{e.a[k]=inp.value;saveX();over();inp.closest('.row').nextElementSibling.innerHTML=''};
+      inp.onblur=()=>{if(inp.value.trim()&&!xHas(inp.value))need(inp.closest('.row').nextElementSibling,'Bitte nur eine Zahl eingeben.','اكتب رقم بس.','Lütfen sadece bir sayı yaz.')}}
+    else inp.onchange=()=>{const sel=[...app.querySelectorAll(`#xf input[data-k="${k}"]`)].filter(y=>y.checked).map(y=>+y.value);if(p1)e.a=sel;else e.a[k]=sel;saveX();over()}});
+  // Rückfrage auf der Seite (kein Browser-Dialog)
+  const ask=(html,yes,fn)=>{const el=$('#xask');el.innerHTML=`<div class="card xconf" role="alertdialog" aria-labelledby="xqh" tabindex="-1"><div id="xqh">${html}</div><div class="row"><button class="b y" type="button" id="xyes">${yes}</button><button class="b o" type="button" id="xno">Weiter bearbeiten</button></div></div>`;
+    $('#xyes').onclick=fn;$('#xno').onclick=()=>{el.innerHTML='';$('#xnext').focus()};showBtn($('#xno'))};
+  const askEnd=()=>{const o=n-L.filter(xAnswered).length;ask(`<b>Teil ${p1?1:2} jetzt abgeben?</b><p style="margin:6px 0 0">${o?`${o} ${p1?(o>1?'Fragen sind':'Frage ist'):(o>1?'Aufgaben sind':'Aufgabe ist')} noch offen.`:'Alles beantwortet.'} Danach kannst du nichts mehr ändern.</p>${p2(o?`باقي ${o} بدون جواب كامل. بعد التسليم ما بتقدر تغيّر شي.`:'جاوبت على كل شي. بعد التسليم ما بتقدر تغيّر شي.',o?`${o} tanesi hâlâ açık. Teslim ettikten sonra değiştiremezsin.`:'Hepsi cevaplandı. Teslim ettikten sonra değiştiremezsin.','margin:4px 0 0')}`,`Ja, Teil ${p1?1:2} abgeben`,()=>{if(!xExpire())xSubmit();exam()})};
+  $('#xf').onsubmit=ev=>{ev.preventDefault();X.i+1<n?go(X.i+1):askEnd()};
+  $('#xprev').onclick=()=>go(X.i-1);$('#xend').onclick=askEnd;
+  $('#xstop').onclick=()=>ask(`<b>Prüfung abbrechen?</b><p style="margin:6px 0 0">Deine Antworten gehen verloren, es gibt kein Ergebnis.</p>${p2('إجاباتك بتضيع، وما بيطلع نتيجة.','Cevapların silinir, sonuç çıkmaz.','margin:4px 0 0')}`,'Ja, abbrechen',()=>{dropX();exam()});
+  over();if(!keep)scrollTo(0,0);
 }
+function examMid(keep){
+  const a=X.t1.filter(xAnswered).length;
+  app.innerHTML=`<section class="card xi"><div class="ico">${XI}</div><h1 tabindex="-1" id="xh">Teil 1 abgegeben</h1>${h2('تسلّم القسم الأول','1. bölüm teslim edildi')}
+  ${X.auto.t1?`<p class="need">Die Zeit war um. Teil 1 wurde automatisch abgegeben.${h2('خلص الوقت، وتسلّم القسم الأول لحاله.','Süre doldu, 1. bölüm kendiliğinden teslim edildi.')}</p>`:''}
+  <p>${a} von ${X.t1.length} Fragen beantwortet. Das Ergebnis siehst du nach Teil 2.</p>${p2(`جاوبت على ${a} من ${X.t1.length}. النتيجة بتطلع بعد القسم الثاني.`,`${X.t1.length} sorudan ${a} tanesini cevapladın. Sonucu 2. bölümden sonra görürsün.`)}
+  <ul class="xl">${xli(I.exam,`<b>Teil 2:</b> ${X.t2.length} Aufgaben · ${XR.min} Minuten`,`القسم الثاني: ${X.t2.length} مسائل · ${XR.min} دقيقة`,`2. bölüm: ${X.t2.length} görev · ${XR.min} dakika`)}${xli(I.clock,'Mach ruhig eine kurze Pause. Die Uhr startet erst mit dem Button.','خود استراحة قصيرة. الوقت بيبلّش لما تكبس الزر.','Kısa bir mola ver. Süre ancak düğmeye basınca başlar.')}</ul>
+  <button class="b y" id="xgo2" type="button" style="width:100%;min-height:58px;font-size:18px">${I.play} Teil 2 starten</button></section>`;
+  $('#xgo2').onclick=()=>{X.phase='t2';X.i=0;xSaid=0;X.end=Date.now()+XR.min*6e4;saveX();exam()};
+  if(!keep){scrollTo(0,0);$('#xh').focus({preventScroll:true})}
+}
+// Bewertung: Punkte je Teil und Ergebnis nach § 4 PBZugV
+function xScore(){
+  const by={},add=(s,ok)=>{const b=by[s]||(by[s]={r:0,n:0});b.n++;if(ok)b.r++};
+  let r1=0,r2=0,n2=0;
+  X.t1.forEach(e=>{const {q,s}=xItem(e),ok=mcOk(e.a,q.c);if(ok)r1++;add(s.id,ok)});
+  X.t2.forEach(e=>e.qs.forEach((_,k)=>{const ok=xRight(e,k);n2++;if(ok)r2++;add(e.subj,ok)}));
+  const n1=X.t1.length,q1=r1/n1,q2=r2/n2,p1=q1*XR.p1,p2=q2*XR.p2,sum=p1+p2;
+  const res=q1<XR.part||q2<XR.part?'fail':sum>=XR.pass-1e-9?'pass':'oral';
+  const weak=Object.entries(by).filter(([,b])=>b.r<b.n).sort((a,b)=>a[1].r/a[1].n-b[1].r/b[1].n||(b[1].n-b[1].r)-(a[1].n-a[1].r)).slice(0,3).map(([id,b])=>({s:D.find(x=>x.id===id),...b})).filter(w=>w.s);
+  return {r1,n1,r2,n2,q1,q2,p1,p2,sum,res,weak}}
+const xpt=v=>fmt(v,Number.isInteger(r2(v))?0:1);
+function examResult(keep){
+  const R=xScore(),pct=q=>Math.floor(q*100+1e-9);
+  const T={pass:['✓','','Bestanden – ohne mündliche Prüfung','ناجح، بدون امتحان شفهي','Geçtin – sözlü sınav gerekmez','Du hast mindestens 90 von 150 Punkten und in beiden Teilen mindestens 50 %.','معك 90 نقطة أو أكتر من 150، وبكل قسم 50% أو أكتر.','150 puandan en az 90’ını aldın ve iki bölümde de en az %50 yaptın.'],
+   oral:['!',' mid','Noch offen: mündliche Prüfung nötig','لسا مش محسوم: لازم امتحان شفهي','Henüz belli değil: sözlü sınav gerekir',`Beide Teile sind geschafft, aber dir fehlen ${xpt(XR.pass-R.sum)} Punkte bis 90. Bei der IHK müsstest du sie in der mündlichen Prüfung holen (dort mindestens 50 %).`,`نجحت بالقسمين، بس ناقصك ${xpt(XR.pass-R.sum)} نقطة لتوصل 90. بالـ IHK لازم تجيبهم بالامتحان الشفهي (وهناك كمان 50% على الأقل).`,`İki bölümü de geçtin, ama 90’a ${xpt(XR.pass-R.sum)} puan eksik. IHK’da bunları sözlü sınavda alman gerekir (orada da en az %50).`],
+   fail:['✗',' no','Nicht bestanden','ما نجحت','Geçemedin',`${R.q1<.5&&R.q2<.5?'Beide Teile liegen':R.q1<.5?'Teil 1 liegt':'Teil 2 liegt'} unter 50 %. Damit ist die Prüfung nicht bestanden, auch ohne mündlichen Teil.`,`${R.q1<.5&&R.q2<.5?'القسمين':R.q1<.5?'القسم الأول':'القسم الثاني'} تحت 50%، وهيك الامتحان راسب.`,`${R.q1<.5&&R.q2<.5?'İki bölüm de':R.q1<.5?'1. bölüm':'2. bölüm'} %50’nin altında. Bu yüzden sınav geçilmedi.`]}[R.res];
+  const part=(t,ar,tr,r,n,q,p,max)=>`<div class="xpart"><div class="prog"><span>${t}${h2(ar,tr)}</span><span>${xpt(p)} / ${xpt(max)} Punkte</span></div><div class="pbar${q<XR.part?' low':''}"><i style="width:${q*100}%"></i></div><small>${r} von ${n} richtig · ${pct(q)} % ${q<XR.part?'· unter 50 %':'· mindestens 50 % geschafft'}</small></div>`;
+  const it=[];
+  X.t1.forEach((e,j)=>{const {q,s}=xItem(e),ok=mcOk(e.a,q.c);it.push({ok,h:`<details class="card xrev"><summary><span class="${ok?'g':'r'}">${ok?'✓':'✗'}</span> <span class="vh">${ok?'Richtig:':'Falsch:'}</span><b>${j+1}. ${esc(q.q)}</b></summary><div class="hint">${esc(s.de)}</div>${xmc(q.o,q.c,e.a)}${qex(q)}</details>`,p:1})});
+  X.t2.forEach((e,j)=>{const oks=e.qs.map((_,k)=>xRight(e,k)),ok=oks.every(Boolean);it.push({ok,p:2,h:`<details class="card xrev"><summary><span class="${ok?'g':'r'}">${ok?'✓':'✗'}</span> <span class="vh">${ok?'Richtig:':'Nicht alles richtig:'}</span><b>${j+1}. ${e.k==='case'?'Fallstudie: ':''}${esc(e.t)}</b> <small>${oks.filter(Boolean).length} von ${oks.length} richtig</small></summary>
+    ${e.k==='case'?`<div class="story" style="margin-top:8px">${esc(e.story)}</div>${x2(e.ar,e.tr,'l2x')}`:''}
+    ${e.qs.map((x,k)=>`<div style="margin-top:14px"><b>${e.k==='case'?k+1+'. ':''}${esc(x.q)}</b>${x.type==='mc'?`${xmc(x.o,x.c,e.a[k])}<div class="expl" style="margin-top:8px">${esc(x.w)}</div>${x2(x.war,x.wtr,'l2x')}`:(xHas(e.a[k])?'':'<div><small>Nicht beantwortet</small></div>')+solBox(xHas(e.a[k])?oks[k]:null,x.a,x.dec??2,x.u,x.w,x.s,x.war,x.wtr,xHas(e.a[k])?readNum(e.a[k]):null,x.d)}</div>`).join('')}</details>`})});
+  const grp=(p,t)=>{const L=it.filter(x=>x.p===p),b=L.filter(x=>!x.ok),g=L.filter(x=>x.ok);return `<h2 style="margin:22px 0 8px">${t}</h2>${b.map(x=>x.h).join('')}${g.length?`<details class="xok"><summary>${g.length} richtig gelöste anzeigen</summary>${g.map(x=>x.h).join('')}</details>`:''}`};
+  app.innerHTML=`<h1 tabindex="-1" id="xh">Ergebnis der Prüfungssimulation</h1>${h2('نتيجة الامتحان التجريبي','Deneme sınavının sonucu')}
+  ${X.auto.t2?`<p class="need">Die Zeit war um. Teil 2 wurde automatisch abgegeben.${h2('خلص الوقت، وتسلّم القسم الثاني لحاله.','Süre doldu, 2. bölüm kendiliğinden teslim edildi.')}</p>`:''}
+  <div class="pass${T[1]}" id="xres"><span class="dot">${T[0]}</span><span><b>${T[2]}</b>${h2(T[3],T[4])}</span></div>
+  <p>${T[5]}</p>${p2(T[6],T[7])}
+  <section class="card">${part('Teil 1 · Fragen','القسم الأول · أسئلة','1. bölüm · sorular',R.r1,R.n1,R.q1,R.p1,XR.p1)}${part('Teil 2 · Fallstudien und Rechnen','القسم الثاني · حالات وحساب','2. bölüm · vaka ve hesap',R.r2,R.n2,R.q2,R.p2,XR.p2)}
+   <div class="xsum"><span>Gesamt${h2('المجموع','Toplam')}</span><b>${xpt(R.sum)} von 150 Punkten</b></div><small>Zum Bestehen: 90 Punkte. Schriftlich sind höchstens 112,5 möglich, mündlich weitere 37,5.</small></section>
+  ${R.weak.length?`<h2 style="margin:22px 0 8px">Das solltest du als Nächstes üben ${h2('شو لازم تتدرّب عليه هلّق','Şimdi neyi çalışmalısın')}</h2>${R.weak.map(w=>`<article class="card xweak"><b>${esc(w.s.de)}</b> ${h2(w.s.ar,w.s.tr)}<small>${w.r} von ${w.n} richtig</small><div class="row"><a class="b" href="#s-${w.s.id}">Kapitel lesen</a><a class="b o" href="#q-${w.s.id}">Fragen üben</a>${w.s.id==='kostenrechnung'?'<a class="b o" href="#calc">Rechentrainer</a>':''}</div></article>`).join('')}`:''}
+  <div class="row"><button class="b y" type="button" id="xnew">Neue Prüfung</button><a class="b o" href="#wrong">Fehler wiederholen</a></div>
+  ${grp(1,'Lösungen Teil 1')}${grp(2,'Lösungen Teil 2')}`;
+  $('#xnew').onclick=()=>{dropX();exam()};
+  if(!keep){scrollTo(0,0);$('#xh').focus({preventScroll:true});say(T[2]+'.'+say2(T[3],T[4])+` ${xpt(R.sum)} von 150 Punkten.`)}
+}
+const xmc=(o,c,a)=>`<ul class="xans">${o.map((t,k)=>{const r=c.includes(k),m=Array.isArray(a)&&a.includes(k);return r||m?`<li class="${r?'g':'r'}">${r?'✓':'✗'} ${esc(t)}${m?' <small>(deine Antwort)</small>':''}</li>`:''}).join('')}${Array.isArray(a)&&a.length?'':'<li><small>Nicht beantwortet</small></li>'}</ul>`;
 function wrong(){const l=allItems().filter(x=>stats[x.id]&&stats[x.id].last===false);
   if(!l.length){app.innerHTML=`<div class="crumb"><a href="#home">Start</a> › Fehler</div><h1>Keine offenen Fehler</h1><p>Beantworte zuerst Fragen – deine Fehler werden hier gesammelt.</p>${p2('ما في أسئلة غلطت فيها لهلّق. حل أسئلة أول، والغلط بيتجمّع هون.','Henüz yanlış yaptığın soru yok. Önce soruları çöz, yanlışların burada toplanır.')}<div class="row"><a class="b y" href="#exam">Prüfungssimulation</a></div>`;return}
   startQuiz(shuffle(l),'Fehler wiederholen','#home')}
@@ -1164,8 +1324,9 @@ function migrateProgressKeys(){
 function route(keep){
   if(!window.__booted)return;
   const h=curHash();
-  if(Q&&Q.h!==h)dropQ();else if(!Q&&!(Q=loadQ(h)))saveQ();
-  if(Q)drawQ(keep===true);else if(h==='home')home();else if(h==='exam')exam();else if(h==='calc')calc();else if(h==='wrong')wrong();
+  if((Q&&Q.h!==h)||h==='exam')dropQ();else if(!Q&&!(Q=loadQ(h)))saveQ();
+  if(h!=='exam')clearInterval(xTick);
+  if(Q)drawQ(keep===true);else if(h==='home')home();else if(h==='exam')exam(keep===true);else if(h==='calc')calc();else if(h==='wrong')wrong();
   else if(h==='learn')learn();else if(h==='case')caseList();else if(h==='videos')videos();else if(h==='about')about();else if(h==='konto')konto();else if(h==='login')login();else if(h==='abo')abo();else if(h==='kontakt')kontakt();else if(['impressum','datenschutz','agb','widerrufsbelehrung'].includes(h))legal(h);else if(h==='kuendigen')kuendigen();else if(h==='widerrufen')widerrufen();
   else if(h.startsWith('case-'))caseList(h.slice(5));else if(h.startsWith('c-'))caseRun(h.slice(2));
   else if(h.startsWith('s-'))subject(h.slice(2));else if(h.startsWith('q-'))quizFor(h.slice(2));
@@ -1176,6 +1337,7 @@ function route(keep){
   app.insertAdjacentHTML('beforeend',legalBar());if(window.__offline)app.insertAdjacentHTML('afterbegin',offlineBar());
 }
 drawLang();
+const setHH=()=>{const t=document.querySelector('.top');if(t)document.documentElement.style.setProperty('--hh',t.offsetHeight+8+'px')};setHH();addEventListener('resize',setHH);
 addEventListener('hashchange',()=>route());
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===(location.hash||'#home')){e.preventDefault();dropQ();route()}});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
