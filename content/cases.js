@@ -152,17 +152,17 @@ Schulz hat noch 4.000 € Schulden bei einer Werkstatt. Einen Kunden fährt er s
   lead:'Ein Unternehmer stellt einen Fahrer ein: Vertrag, Probezeit, Pausen, Lohn.',
   arLead:'صاحب شركة بيوظّف سائق: العقد، فترة التجربة، الاستراحة، الراتب.',
   trLead:'Bir işletmeci şoför işe alıyor: sözleşme, deneme süresi, molalar, ücret.',
-  make({rnd,fmt,r2}){const h=rnd(120,170,5),ml=13.90,pay=r2(h*ml);return{
-    story:`Taxiunternehmerin Weber stellt zum 1. März den Fahrer Hasan ein. Sie vereinbaren alles mündlich am Telefon. Hasan soll ${h} Stunden im Monat arbeiten und den Mindestlohn bekommen (13,90 € pro Stunde, Stand 2026).
+  make({rnd,fmt,r2}){const h=rnd(120,170,5),ml=14.60,pay=r2(h*ml);return{
+    story:`Taxiunternehmerin Weber stellt zum 1. März 2027 den Fahrer Hasan ein. Sie vereinbaren alles mündlich am Telefon. Hasan soll ${h} Stunden im Monat arbeiten und den Mindestlohn bekommen (14,60 € pro Stunde, gilt ab 1.1.2027).
 Eine Probezeit von 6 Monaten wird vereinbart. In seiner ersten Schicht fährt Hasan 9,5 Stunden. Zwischen den Fahrten wartet er insgesamt 2 Stunden am Taxistand und meint, das sei seine Pause.`,
-    arStory:`السيدة فيبر وظّفت حسن بالتلفون. بيشتغل ${h} ساعة بالشهر بالحد الأدنى للأجور 13,90 يورو. فترة تجربة 6 شهور. أول شفت 9,5 ساعات، واستنى ساعتين بموقف التاكسي وقال هاي استراحته.`,
-    trStory:`Weber, Hasan’ı telefonda sözlü olarak işe aldı. Ayda ${h} saat asgari ücretle (13,90 €) çalışacak. 6 ay deneme süresi var. İlk vardiyası 9,5 saat; durakta 2 saat bekledi ve bunun mola olduğunu düşünüyor.`,
+    arStory:`السيدة فيبر وظّفت حسن بالتلفون من 1.3.2027. بيشتغل ${h} ساعة بالشهر بالحد الأدنى للأجور 14,60 يورو بالساعة (من 1.1.2027). فترة تجربة 6 شهور. أول شفت 9,5 ساعات، واستنى ساعتين بموقف التاكسي وقال هاي استراحته.`,
+    trStory:`Weber, Hasan’ı 1.3.2027’den itibaren telefonda sözlü olarak işe aldı. Ayda ${h} saat asgari ücretle (saatte 14,60 €, 1.1.2027’den itibaren) çalışacak. 6 ay deneme süresi var. İlk vardiyası 9,5 saat; durakta 2 saat bekledi ve bunun mola olduğunu düşünüyor.`,
     qs:[
      {type:'mc',q:'Ist der mündliche Arbeitsvertrag gültig?',o:['Ja, aber die wesentlichen Bedingungen müssen schriftlich festgehalten werden (Nachweisgesetz)','Nein, ein Arbeitsvertrag ist nur schriftlich gültig','Nur mit Notar','Nur wenn ein Zeuge dabei war'],c:[0],
       w:'Ein Arbeitsvertrag ist auch mündlich gültig. Nach dem Nachweisgesetz müssen die wesentlichen Bedingungen aber schriftlich ausgehändigt werden (spätestens am 1. Arbeitstag für die wichtigsten Punkte).',
       war:'عقد العمل الشفهي صالح، بس حسب قانون الإثبات لازم الشروط الأساسية تنكتب وتنعطى للموظف.',
       wtr:'Sözlü iş sözleşmesi geçerlidir, ama Kanıt Kanunu’na göre temel şartlar yazılı olarak verilmelidir.'},
-     {type:'num',q:'Wie viel Bruttolohn bekommt Hasan im Monat mindestens?',a:pay,u:'€',s:[`${h} Std × 13,90 € = ${fmt(pay)} €`],
+     {type:'num',q:'Wie viel Bruttolohn bekommt Hasan im Monat mindestens?',a:pay,u:'€',s:[`${h} Std × 14,60 € = ${fmt(pay)} €`],
       w:'Bruttolohn = Stunden × Stundenlohn. Der Mindestlohn darf nicht unterschritten werden.',
       war:'الراتب الإجمالي = عدد الساعات × أجر الساعة. ممنوع يكون أقل من الحد الأدنى.',
       wtr:'Brüt ücret = saat × saat ücreti. Asgari ücretin altına inilemez.'},
@@ -303,10 +303,10 @@ Demir schickt im Februar 2026 eine Mahnung per Post. Sein Steuerberater sagt, er
       w:'Regelverjährung 3 Jahre. Sie beginnt am Ende des Jahres, in dem die Forderung entstanden ist: 31.12.2025 + 3 Jahre = 31.12.2028.',
       war:'التقادم العادي 3 سنين، وبيبلّش من آخر السنة اللي صار فيها الدين: 31.12.2025 + 3 = 31.12.2028.',
       wtr:'Olağan zamanaşımı 3 yıldır ve alacağın doğduğu yılın sonunda başlar: 31.12.2025 + 3 yıl = 31.12.2028.'},
-     {type:'mc',q:'Hemmt die einfache Mahnung per Post die Verjährung?',o:['Nein – nur z. B. ein gerichtlicher Mahnbescheid, eine Klage, eine Teilzahlung oder ein Schuldanerkenntnis','Ja, jede Mahnung stoppt die Verjährung','Ja, wenn sie per Einschreiben kommt','Ja, für 6 Monate'],c:[0],
-      w:'Eine einfache Mahnung hemmt die Verjährung nicht. Hemmung z. B. durch Mahnbescheid, Klage, Teilzahlung oder Schuldanerkenntnis.',
-      war:'الإنذار العادي ما بيوقّف التقادم. اللي بيوقّفه: أمر دفع من المحكمة، دعوى، دفعة جزئية أو اعتراف بالدين.',
-      wtr:'Basit bir ihtar zamanaşımını durdurmaz. Durduran şeyler: mahkeme ödeme emri, dava, kısmi ödeme veya borç ikrarı.'},
+     {type:'mc',q:'Hemmt die einfache Mahnung per Post die Verjährung?',o:['Nein, sie ändert nichts an der Verjährung','Ja, jede Mahnung stoppt die Verjährung','Ja, wenn sie per Einschreiben kommt','Ja, für 6 Monate'],c:[0],
+      w:'Eine einfache Mahnung ändert nichts. Mahnbescheid oder Klage hemmen die Verjährung (§ 204 BGB). Zahlt der Schuldner einen Teil oder erkennt er die Schuld an, beginnt sie neu (§ 212 BGB).',
+      war:'الإنذار العادي ما بيغيّر شي. أمر الدفع من المحكمة أو الدعوى بيوقفوا التقادم. وإذا الزبون دفع جزء أو اعترف بالدين، العدّ بيرجع من الأول.',
+      wtr:'Basit bir ihtar hiçbir şeyi değiştirmez. Mahkeme ödeme emri veya dava zamanaşımını durdurur. Borçlu bir kısmını öder veya borcu kabul ederse süre baştan başlar.'},
      {type:'mc',q:'Die Holz-Meyer GmbH ist zahlungsunfähig. Was muss die Geschäftsführung tun?',o:['Unverzüglich Insolvenz beantragen – sonst droht Insolvenzverschleppung','Abwarten, bis sich die Lage bessert','Privatinsolvenz beantragen','Nichts, eine GmbH haftet nicht'],c:[0],
       w:'Bei Zahlungsunfähigkeit oder Überschuldung muss unverzüglich Insolvenz beantragt werden. Privatinsolvenz gibt es nur für natürliche Personen.',
       war:'إذا الشركة ما عادت تقدر تدفع، لازم تقدّم طلب إفلاس فوراً، وإلا بتصير جريمة تأخير الإفلاس.',
