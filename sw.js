@@ -1,6 +1,6 @@
 // Service worker – offline cache for the app shell (same origin only).
 // Bump VERSION whenever any precached file changes; old caches of THIS app are removed on activate.
-const VERSION = '2026-12-30-inhalt1';
+const VERSION = '2026-12-31-basis1';
 const PREFIX = 'cabro-static-';
 const CACHE = PREFIX + VERSION;
 const LEGACY = ['taxi-v1']; // cache name used before Phase 0
@@ -10,6 +10,7 @@ const PRECACHE = [
   'fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2',
   'fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2',
   'fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2',
   'fonts/plus-jakarta-sans-latin-500-normal.woff2',
   'fonts/plus-jakarta-sans-latin-600-normal.woff2',
   'fonts/plus-jakarta-sans-latin-700-normal.woff2',
