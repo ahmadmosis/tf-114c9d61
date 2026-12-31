@@ -42,6 +42,7 @@
 --r:12px;--r-s:8px;--r-full:999px;
 --tap:44px;--text:700px;--page:1040px;--t:.12s;
 --font:"Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,sans-serif;--font-ar:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+:root:not([lang=ar]){--font:"Plus Jakarta Sans",system-ui,sans-serif}
 html[lang=ar]{--fs-m:18px;--lh:1.8;--lh-h:1.5;--w-head:700}
 
 /* Grundlagen */
@@ -55,7 +56,7 @@ b,strong{font-weight:var(--w-strong)}
 small{font-size:var(--fs-s)}
 p{margin:var(--s3) 0}
 h1+p{margin-top:var(--s2)}
-h1:has(+:not(p)){margin-bottom:var(--s4)}
+h1:has(+:not(p,.l2)){margin-bottom:var(--s4)}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -63,9 +64,9 @@ button{cursor:pointer}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Hilfssprache */
-.l2,.hint,.note,.dnote{color:var(--mute)}
+.l2,.hint,.note{color:var(--mute)}
 .l2,.hint{font-weight:var(--w-body)}
-.hint,.note,.dnote{font-size:var(--fs-s)}
+.hint,.note{font-size:var(--fs-s)}
 .ar{direction:rtl;text-align:right;font-family:var(--font-ar);line-height:1.9;white-space:pre-line}
 .ari{font-family:var(--font-ar);direction:rtl;unicode-bidi:isolate}
 .tr2{white-space:pre-line}
@@ -77,7 +78,7 @@ button{cursor:pointer}
 .logo svg{width:36px;height:36px}
 .brand{display:flex;flex-direction:column;justify-content:center;flex:1;min-height:var(--tap);text-decoration:none;line-height:1.25}
 .brand small{display:none;color:var(--mute)}
-.lsw{display:flex;flex:none}
+.lsw{display:flex;flex:none}html:not([lang=ar]) .lsw [lang=ar]{font-family:system-ui,Tahoma,sans-serif}
 .lsw button{min-height:var(--tap);min-width:var(--tap);padding:0 var(--s2);border:0;border-bottom:2px solid transparent;background:none;color:var(--mute);font-size:var(--fs-s);font-weight:var(--w-strong);white-space:nowrap}
 .lsw [aria-pressed=true]{color:var(--ink);border-bottom-color:var(--gold)}
 
@@ -85,7 +86,7 @@ button{cursor:pointer}
 main{max-width:760px;margin:auto;padding:var(--s5) var(--s4) 112px}
 .crumb{color:var(--mute);font-size:var(--fs-s)}
 .crumb a{font-weight:var(--w-strong);text-decoration:none}
-.crumb a,.sech a,.side-links a,.lbar a,.lnk{display:inline-flex;align-items:center;min-height:var(--tap);min-width:var(--tap)}
+.crumb a,.side-links a,.lbar a,.lnk{display:inline-flex;align-items:center;min-height:var(--tap);min-width:var(--tap)}
 .sub-h{margin:var(--s6) 0 var(--s3)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4)}
 .card+.card,.card+.qcard,.qcard+.card{margin-top:var(--s4)}
@@ -222,7 +223,6 @@ input[inputmode]{direction:ltr}
 .ccard:hover{border-color:var(--ink)}
 
 /* Prüfung */
-.xi .ring{width:150px;height:150px}
 .xl{list-style:none;margin:var(--s4) 0;padding:0}
 .xl li{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--line)}
 .xl svg{flex:none;width:24px;height:24px;color:var(--mute)}
@@ -279,27 +279,20 @@ input[inputmode]{direction:ltr}
 #wm span{position:absolute;white-space:nowrap;font-weight:var(--w-strong);transform:rotate(-24deg)}
 
 /* Startseite */
-.ring text{fill:var(--ink);font-family:var(--font);font-weight:var(--w-head)}
-.ring .r0{stroke:var(--line)}.ring .r1{stroke:var(--green)}
-.welcome{display:flex;align-items:center;gap:var(--s4);margin-bottom:var(--s5)}
-.welcome .avatar{display:none}
-.welcome b{display:block;font-size:var(--fs-xl);font-weight:var(--w-head);line-height:var(--lh-h)}
-.welcome small{color:var(--mute);font-size:var(--fs-m)}
-.welcome .crown{margin-inline-start:auto;width:28px;color:var(--mute)}
-.stat{display:flex;align-items:center;gap:var(--s5);margin-bottom:var(--s4)}
-.stat .ring{flex:none;width:112px;height:112px}
-.stat ul{flex:1;display:grid;gap:var(--s2);list-style:none;margin:0;padding:0}
-.stat li{display:flex;align-items:center;gap:var(--s3)}.stat li svg{flex:none;width:24px;height:24px;color:var(--mute)}
-.golden{display:flex;align-items:center;gap:var(--s3);min-height:64px;padding:var(--s3) var(--s4);border-radius:var(--r-s);background:var(--gold);color:var(--on-gold);text-decoration:none}
-.golden svg{flex:none;width:28px;height:28px}.golden b{display:block;font-size:var(--fs-l);line-height:var(--lh-h)}.golden small{line-height:1.4}
-.prac,.qt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:var(--s3)}
-:is(.prac,.qt) a{display:flex;flex-direction:column;gap:var(--s1);padding:var(--s4);border:1px solid var(--edge);border-radius:var(--r);background:var(--surface);text-decoration:none;line-height:1.35}
-:is(.prac,.qt) a:hover{border-color:var(--ink)}
-:is(.prac,.qt) svg{width:28px;height:28px}
-.prac small{color:var(--mute)}
-.qt{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
-.qt a{align-items:center;padding:var(--s3) 0;font-size:var(--fs-s);font-weight:var(--w-strong);text-align:center;overflow-wrap:anywhere}
-.taxibg{height:140px;margin-top:var(--s5);text-align:end}.taxibg .taxi{height:140px}
+.hk{margin:0;color:var(--mute);font-size:var(--fs-s);font-weight:var(--w-strong)}
+.hgo .pbar{max-width:420px}
+.try{margin-top:var(--s5)}
+.hduo{grid-template-columns:minmax(0,1fr);gap:var(--s3);margin:var(--s5) 0}
+.hbig{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 var(--s4);align-items:center;align-content:center}
+.hbig svg{grid-row:1/3;width:32px;height:32px}
+.hbig b{font-size:var(--fs-l);line-height:var(--lh-h)}.hbig span{color:var(--mute);line-height:1.45}
+.hsub{margin-top:var(--s6)}
+.hsub ol{list-style:none;margin:var(--s2) 0 0;padding:0}
+.hsub a{display:flex;align-items:baseline;gap:var(--s3);min-height:var(--tap);padding:var(--s3) 0;border-bottom:1px solid var(--line);text-decoration:none;line-height:1.35}
+.hsub a:hover b{text-decoration:underline;text-underline-offset:4px}
+.hsub a>:nth-child(2){flex:1}.hsub .l2{display:block;font-size:var(--fs-s)}
+.hn{width:24px;color:var(--mute);font-variant-numeric:tabular-nums}
+.hsub em{color:var(--mute);font-style:normal;font-variant-numeric:tabular-nums}
 .dsk{display:none}
 
 /* Menü unten */
@@ -328,9 +321,7 @@ h1{font-size:var(--fs-2xl)}
 main{max-width:none;margin:0;margin-inline-start:248px;padding:var(--s6) var(--s7) var(--s7);min-height:calc(100vh - 72px)}
 main>*{max-width:var(--page)}
 main>:is(p,.fb,.pbar,.prog,.need,.xi,.xbar,.toc,.tocb,.sec,.legal,.qcard,.pass,.res,.xrev,.xok,.xweak,.xconf,.about,form,details),main.narrow>*{max-width:var(--text)}
-.dnote{max-width:var(--text)}
 main.narrow>.calcx{max-width:var(--page)}
-.mob{display:none!important}.dsk{display:block}
 .b{scroll-margin-bottom:var(--s7)}
 /* Menü links */
 .nav{top:calc(var(--hh,80px) - 8px);bottom:0;inset-inline:0 auto;width:248px;display:flex;flex-direction:column;overflow:auto;padding:var(--s4) 0;background:var(--bg);border-top:0;border-inline-end:1px solid var(--line)}
@@ -345,40 +336,13 @@ main.narrow>.calcx{max-width:var(--page)}
 .side-links{display:flex;flex-wrap:wrap;gap:0 var(--s4);margin-top:var(--s3);border-top:1px solid var(--line);padding-top:var(--s2)}
 .side-links a{color:var(--mute);font-size:var(--fs-s);text-decoration:none}
 /* Zwei Spalten, wo sie helfen */
+.hcols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--s7);align-items:start}
+.hsub{margin-top:0}
 .list.wide{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s7)}
 .list.wide>:nth-child(2){border-top:1px solid var(--line)}
-.dgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:var(--s6);align-items:start}
-.hero .eyebrow{color:var(--mute);font-size:var(--fs-s);font-weight:var(--w-strong)}
-.hero h1{max-width:560px;margin:var(--s2) 0 var(--s5)}.hero em{font-style:normal}
-.cont{display:flex;align-items:center;gap:var(--s4);max-width:560px;padding:var(--s4);border:1px solid var(--edge);border-radius:var(--r);background:var(--surface);text-decoration:none}
-.cont:hover{border-color:var(--ink)}
-.cont .ring{flex:none;width:60px;height:60px}.cont>span:nth-child(2){flex:1}.cont b{display:block}.cont :is(.k,small){color:var(--mute);font-size:var(--fs-s)}
-.go{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:var(--r-s);background:var(--gold);color:var(--on-gold)}
-.panel{padding:var(--s5);border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
-.panel .sub{margin:0 0 var(--s4);color:var(--mute);font-size:var(--fs-s)}
-.bigring{display:flex;align-items:center;gap:var(--s4)}.bigring .ring{flex:none;width:104px;height:104px}
-.ready{color:var(--mute);font-size:var(--fs-s)}.ready b{display:block;color:var(--ink);font-size:var(--fs-m);line-height:1.3}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line)}
-.kpi b{display:block;font-size:var(--fs-l);font-variant-numeric:tabular-nums}.kpi small{color:var(--mute)}
-.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin:var(--s6) 0 var(--s7)}
-.act,.sc{display:flex;flex-direction:column;gap:var(--s1);padding:var(--s4);border:1px solid var(--edge);border-radius:var(--r);background:var(--surface);text-decoration:none}
-:is(.act,.sc):hover{border-color:var(--ink)}
-.act b{font-size:var(--fs-l)}.act small{color:var(--mute)}.act .bg svg{width:32px;height:32px}
-.sech{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s3)}.sech a{font-size:var(--fs-s);font-weight:var(--w-strong)}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--s3)}
-.sc .h{display:flex;gap:var(--s2);line-height:1.35}.sc .n{display:none}.sc .si{width:28px;height:28px}.sc .l2{font-size:var(--fs-s)}
-.sc .meta{display:flex;justify-content:space-between;margin-top:auto;color:var(--mute);font-size:var(--fs-s)}
-.sc .trk{flex:none}
-.vi{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--line);text-decoration:none;line-height:1.35}
-.vi:hover b{text-decoration:underline}
-.vi small{color:var(--mute)}
-.thumb{flex:none;display:grid;justify-items:center;width:72px;color:var(--mute);font-size:var(--fs-s)}.thumb em{font-style:normal}
-.cta{display:block;margin-top:var(--s4);padding:var(--s5);border:1px solid var(--edge);border-radius:var(--r);background:var(--surface);text-decoration:none}
-.cta:hover{border-color:var(--ink)}
-.cta>b{display:block}.cta>span{display:block;margin:var(--s2) 0;color:var(--mute)}.cta i{font-style:normal;font-weight:var(--w-strong)}
 }
-@media(min-width:1000px) and (max-width:1279px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}.dgrid{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:1280px){
+.hduo{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
 /* Rechentrainer: Aufgabe links, Lösungsweg rechts */
 .calcx form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:var(--s6)}
 .calcx .cside{grid-column:2;grid-row:1/3;padding-inline-start:var(--s6);border-inline-start:1px solid var(--line)}
@@ -397,8 +361,7 @@ main.narrow>.calcx{max-width:var(--page)}
 <div id="wm" aria-hidden="true"></div>
 <nav class="nav" aria-label="Hauptmenü" data-tl="Hauptmenü"><div class="in" id="nav"></div><div class="side-foot dsk"><a class="promo" href="#exam"><b data-t="Prüfungssimulation">Prüfungssimulation</b><span data-t="Zwei Teile mit je 60 Minuten: Fragen, Fallstudien und Rechnen.">Zwei Teile mit je 60 Minuten: Fragen, Fallstudien und Rechnen.</span><i data-t="Jetzt starten →">Jetzt starten →</i></a><div class="side-links"><a href="#about" data-t="Über uns">Über uns</a><a href="#kontakt" data-t="Kontakt">Kontakt</a><a href="#impressum" data-t="Impressum">Impressum</a><a href="#datenschutz" data-t="Datenschutz">Datenschutz</a><a href="#agb" data-t="AGB">AGB</a></div></div></nav>
 <script src="legal.js?v=2026-12-15"></script>
-<script src="ui.js?v=2026-12-31"></script>
-<script src="content/cases.js?v=2026-12-30b"></script>
+<script src="ui.js?v=2026-12-31b"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -477,11 +440,7 @@ const I={
  calc:svg('<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h1M12 11h1M8.5 14.5h1M12 14.5h1M8.5 18h1M12 18h1M15.5 11v7"/>'),
  case:svg('<path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 12h8M8 16h5"/>'),
  stats:svg('<path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/>'),
- star:svg('<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.8 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/>'),
- crown:svg('<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>'),
- q:svg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.2v.3"/>'),
  clock:svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
- trophy:svg('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/>'),
  layers:svg('<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>'),
  user:svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
  play:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>'
@@ -490,71 +449,51 @@ function nav(){const h=(location.hash.slice(1)||'home');const cur=h==='home'?'ho
   $('#nav').innerHTML=[['home','Start',I.home],['learn','Lernen',I.book],['videos','Videos',I.video],['exam','Prüfung',I.exam],['konto','Konto',I.user]].map(([k,t,ic])=>`<a href="#${k}"${cur===k?' aria-current="page"':''}>${ic}${tx(t)}</a>`).join('')}
 
 function subjStats(s){const n=s.locked?(s.nq||0):s.quiz.length;let done=0,right=0;s.quiz.forEach(q=>{const t=stats[qid(q)];if(t){done++;if(t.last)right++}});return{n,done,right,pct:n?Math.round(right/n*100):0}}
-function ring(p){const c=2*Math.PI*24;return `<svg class="ring" viewBox="0 0 58 58" role="img" aria-label="${p}%"><circle class="r0" cx="29" cy="29" r="24" fill="none" stroke-width="5"/>${p?`<circle class="r1" cx="29" cy="29" r="24" fill="none" stroke-width="5" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 29 29)"/>`:''}<text x="29" y="33" text-anchor="middle" font-size="12">${p}%</text></svg>`}
-const TAXI=`<svg class="taxi" viewBox="0 0 400 200" aria-hidden="true"><path d="M40 140c0-20 13-33 33-37l50-9 36-40c8-9 19-14 31-14h88c14 0 26 7 33 19l23 37 22 4c17 4 29 18 29 35v18c0 8-6 14-14 14H54c-8 0-14-6-14-14z" fill="var(--gold)"/><path d="M165 60l-28 35h84V54h-38c-7 0-13 2-18 6zm68-6v41h82l-21-33c-4-5-10-8-16-8z" fill="var(--bg)"/><rect x="221" y="54" width="12" height="44" fill="var(--gold)"/><g>${Array.from({length:16},(_,k)=>`<rect x="${44+k*22}" y="128" width="11" height="9" fill="${k%2?'var(--gold)':'var(--bg)'}"/><rect x="${44+k*22+11}" y="128" width="11" height="9" fill="${k%2?'var(--bg)':'var(--gold)'}"/>`).join('')}</g><rect x="188" y="26" width="64" height="22" rx="5" fill="var(--bg)" stroke="var(--gold)" stroke-width="2"/><text x="220" y="42" text-anchor="middle" font-family="inherit" font-weight="800" font-size="13" fill="var(--gold)" letter-spacing="2">TAXI</text><circle cx="108" cy="164" r="28" fill="var(--raised)"/><circle cx="108" cy="164" r="11" fill="var(--mute)"/><circle cx="312" cy="164" r="28" fill="var(--raised)"/><circle cx="312" cy="164" r="11" fill="var(--mute)"/><rect x="370" y="114" width="22" height="11" rx="4" fill="var(--ink)"/></svg>`;
-function home(){
-  let tot=0,ok=0,done=0;D.forEach(s=>{const t=subjStats(s);tot+=t.n;ok+=t.right;done+=t.done});
-  const p=tot?Math.round(ok/tot*100):0;
-  const last=D.find(x=>x.id===store.get('last',''))||D[0];
+// Startseite. Neu hier: ein Satz, worum es geht, und gleich eine echte Rechenaufgabe. Schon gelernt: ein Knopf „Weiterlernen“.
+let HT=null; // Rechenaufgabe auf der Startseite
+const isNew=()=>!Object.keys(stats).length&&!store.get('last','')&&!store.get('exams',0);
+const NOTE=()=>`<p class="note">${tx('Erklärungen und Fragen sind eigene Formulierungen auf Basis der Lerninhalte; Stand Nov. 2026. Örtliche Taxiordnung und Tarif immer selbst prüfen. Nicht mit der IHK verbunden.')}</p>`;
+// Weiter geht es im zuletzt geöffneten Fach. Ist dort alles richtig, kommt das nächste mit offenen Fragen.
+function nextSubj(){const i=Math.max(0,D.findIndex(x=>x.id===store.get('last','')));for(let k=0;k<D.length;k++){const s=D[(i+k)%D.length],t=subjStats(s);if(t.right<t.n)return {s,t,same:k===0}}return {s:D[i],t:subjStats(D[i]),same:true}}
+function homeTop(){const {s,t,same}=nextSubj(),x=store.get('examrun',null);
+  const run=x&&(x.phase==='mid'||((x.phase==='t1'||x.phase==='t2')&&x.end>Date.now()));
   const nWrong=allItems().filter(x=>stats[x.id]&&stats[x.id].last===false).length;
-  const nCases=CASES.length;
-  const vids=[];D.forEach((s,i)=>(V.subjects[s.id]||[]).forEach(c=>{if(c.src.de||c.src.ar||c.src.tr)vids.push({s,i,c})}));
-  const cont=`<a class="cont" href="#s-${last.id}">${ring(p)}<span><span class="k">${tx('Weiterlernen')}</span><b${LD}>${esc(last.de)}</b><small>${tx('{a} Fächer · {b} Prüfungsfragen',{a:D.length,b:tot})}</small></span><span class="go">${I.play}</span></a>`;
-  const tl=(href,ic,t,ar,tr,cls='')=>`<a class="tile ${cls}" href="${href}"><span class="ic">${ic}</span><b>${t}</b>${h2(ar,tr)}</a>`;
-  const uname=ACC.sess&&ACC.sess.user?(ACC.sess.user.email||'').split('@')[0]:'';
-  const fdone=D.filter(s=>{const t=subjStats(s);return t.n&&t.done>=t.n}).length;
-  const nEx=store.get('exams',0);
-  const mob=`<div class="mob">
-  <section class="card welcome"><span class="avatar">${I.user}</span><span><b>${tx('Willkommen')}${uname?', <bdi>'+esc(uname)+'</bdi>':'!'}</b><small>${tx('Bereit für die Fachkundeprüfung?')}</small></span>${ACC.sub?`<span class="crown" title="Premium">${I.crown}</span>`:''}</section>
-  <section class="card stat">${ring(p)}<ul>
-   <li>${I.book}<span><b><bdi dir="ltr">${fdone} / ${D.length}</bdi></b> ${tx('Fächer')}</span></li>
-   <li>${I.q}<span><b><bdi dir="ltr">${done} / ${tot}</bdi></b> ${tx('Fragen')}</span></li>
-   <li>${I.exam}<span><b>${nEx}</b> ${tx('Prüfungen')}</span></li></ul></section>
-  <a class="golden" href="#s-${last.id}">${I.play}<span><b>${tx('Weiter lernen')}</b><small>${tx('Fach')}: ${dt(last.de)}</small></span></a>
-  <div class="prac">
-   <a href="#case">${I.case}<b>${tx('Fallstudien')}</b><small>${tx('{n} Fälle aus der Praxis',{n:nCases})}</small></a>
-   <a href="#calc">${I.calc}<b>${tx('Rechentrainer')}</b><small>${tx('{n} Aufgabentypen',{n:GN.length})}</small></a>
-  </div>
-  <div class="qt q4">
-   <a href="#learn" class="gold">${I.book}${tx('Fächer')}</a>
-   <a href="#exam" class="gold">${I.exam}${tx('Prüfung')}</a>
-   <a href="#videos" class="gold">${I.video}${tx('Videos')}</a>
-   <a href="#wrong">${I.star}${tx('Fehler')}${nWrong?` (${nWrong})`:''}</a>
-  </div>
-  <div class="taxibg">${TAXI}</div>
-  <p class="note">${tx('Erklärungen und Fragen sind eigene Formulierungen auf Basis der Lerninhalte; Stand Nov. 2026. Örtliche Taxiordnung und Tarif immer selbst prüfen. Nicht mit der IHK verbunden.')}</p></div>`;
-  const lv=tx(p>=70?'Sehr gut – fast prüfungsbereit':p>=40?'Auf gutem Weg':'Am Anfang – los geht’s');
-  const pickV=vids.filter((_,j)=>j%Math.max(1,Math.floor(vids.length/4))===0).slice(0,4);
-  const fc=CASES[Math.floor(Date.now()/864e5)%Math.max(1,nCases)];
-  const dsk=`<div class="dsk"><div class="dgrid">
-   <section class="hero"><span class="eyebrow">${tx('Fachkundeprüfung Taxi &amp; Mietwagen')}</span>
-    <h1>${tx('Lern smart. <em>Gut vorbereitet in die Prüfung.</em>')}</h1>
-    ${cont}</section>
-   <aside class="panel"><h2>${tx('Dein Fortschritt')}</h2><p class="sub">${pick2('Über alle Fächer','تقدّمك بكل المواد','Tüm derslerdeki ilerlemen')}</p>
-    <div class="bigring">${ring(p)}<div class="ready"><b>${lv}</b>${tx('{a} von {b} Fragen richtig beantwortet.',{a:ok,b:tot})}</div></div>
-    <div class="kpis"><div class="kpi"><b>${done}</b><small>${tx('bearbeitet')}</small></div><div class="kpi"><b>${nWrong}</b><small>${tx('Fehler offen')}</small></div><div class="kpi"><b>${nCases}</b><small>${tx('Fallstudien')}</small></div></div>
-    ${nWrong?`<a class="b full gap-m" href="#wrong">${tx('Fehler wiederholen')} (${nWrong})</a>`:`<a class="b full gap-m" href="#exam">${tx('Prüfung simulieren')}</a>`}</aside>
-  </div>
-  <div class="acts">
-   <a class="act" href="#learn"><span class="bg">${I.book}</span><b>${tx('Lernen')}</b><small>${D.length} ${tx('Fächer')}</small></a>
-   <a class="act" href="#videos"><span class="bg">${I.video}</span><b>${tx('Videos')}</b><small>${vids.length} ${tx('Kapitel')} · DE · AR · TR</small></a>
-   <a class="act" href="#case"><span class="bg">${I.case}</span><b>${tx('Fallstudien')}</b><small>${tx('{n} Fälle aus der Praxis',{n:nCases})}</small></a>
-   <a class="act" href="#calc"><span class="bg">${I.calc}</span><b>${tx('Rechentrainer')}</b><small>${tx('{n} Aufgabentypen',{n:GN.length})}</small></a>
-  </div>
-  <div class="dgrid"><section><div class="sech"><h2>${tx('Deine Fächer')}</h2><a href="#learn">${tx('Alle ansehen →')}</a></div>
-   <div class="sgrid">${D.map((s,i)=>{const t=subjStats(s);return `<a class="sc" href="#s-${s.id}"><span class="h">${subjIcon(s)}<span class="n">${i+1}</span><span><b${LD}>${esc(s.de)}</b><br>${h2(s.ar,s.tr)}</span></span><span class="meta"><span>${tx('{a} Kapitel · {b} Fragen',{a:s.sections.length,b:t.n})}</span><span>${t.pct}%</span></span><span class="trk"><i style="width:${t.pct}%"></i></span></a>`}).join('')}</div></section>
-   <aside><div class="panel"><div class="sech"><h2>${tx('Videos')}</h2><a href="#videos">${tx('Alle →')}</a></div>
-    <div class="vl">${pickV.map(({s,c})=>`<a class="vi" href="#p-${s.id}~${encodeURIComponent(c.k)}"><span class="thumb">${I.play}<em>${['de','ar','tr'].filter(l=>c.src[l]).map(l=>l.toUpperCase()).join('·')}</em></span><span><b${LD}>Kap. ${esc(c.k)} – ${esc(c.de)}</b><small${LD}>${esc(s.de)}</small></span></a>`).join('')}</div></div>
-    ${fc?`<a class="cta" href="#c-${fc.id}"><b>${tx('Fallstudie des Tages')}: ${dt(fc.t)}</b><span>${esc(pick2(fc.lead,fc.arLead,fc.trLead))}</span><i>${tx('Fall lösen →')}</i></a>`:''}</aside></div>
-  <p class="dnote">${tx('Erklärungen und Fragen sind eigene Formulierungen auf Basis der Lerninhalte; Stand Nov. 2026. Örtliche Taxiordnung und Tarif immer selbst prüfen. Nicht mit der IHK verbunden.')}</p></div>`;
-  app.innerHTML=mob+dsk;
+  return `<section class="hgo"><p class="hk">${tx(run?'Deine Prüfung läuft':same?'Hier warst du zuletzt':'Als Nächstes')}</p>
+   <h1${run?'':LD}>${run?tx('Prüfungssimulation'):esc(s.de)}</h1>${run?'':h2(s.ar,s.tr)}
+   ${run?'':`<p>${tx('{a} von {b} Fragen richtig',{a:t.right,b:t.n})}</p><div class="pbar"><i style="width:${t.pct}%"></i></div>`}
+   <div class="row"><a class="b y" id="weiter" href="${run?'#exam':'#s-'+s.id}">${tx('Weiterlernen')}</a>${nWrong?`<a class="b o" href="#wrong">${tx('Fehler wiederholen')} (${nWrong})</a>`:''}</div></section>`}
+function homeTry(){if(!HT){let g=G.taxameter();while(/ 0 Minuten/.test(g.q))g=G.taxameter();HT={k:'taxameter',g}}const g=HT.g;
+  return `<section class="hgo"><h1>${tx('Rechnen und Fälle üben für die Taxi- und Mietwagenprüfung')}</h1><p>${tx('Auf Deutsch, mit Hilfe auf Arabisch und Türkisch.')}</p></section>
+  <article class="card try"><h2>${tx('Probier gleich eine Aufgabe')}</h2><p class="q"${LD}>${esc(g.q)}</p>
+  <form id="hf"><div class="row"><input type="text" inputmode="decimal" id="hans" aria-label="${tx('Antwort')}" autocomplete="off"><b${LD}>${esc(g.u)}</b><button class="b y" type="submit">${tx('Prüfen')}</button><button class="b o" type="button" id="hshow">${tx('Lösung anzeigen')}</button></div><div id="hfb"></div></form></article>`}
+function bindTry(){const f=$('#hf');if(!f)return;const {g,k}=HT,cx=CX[k]||{};
+  const sol=()=>{$('#hfb').innerHTML=solBox(HT.ok,g.a,2,g.u,'',g.s,'','',HT.mine,cx.d)+`<div class="row"><a class="b y" href="#calc">${tx('Noch eine Aufgabe')}</a></div>`;f.querySelectorAll('.row')[0].querySelectorAll('button').forEach(b=>b.hidden=true);$('#hans').readOnly=true};
+  $('#hans').value=HT.txt||'';$('#hans').oninput=e=>{HT.txt=e.target.value};
+  f.onsubmit=e=>{e.preventDefault();if('ok' in HT)return;const n=readNum($('#hans').value);if(isNaN(n))return need($('#hfb'),'Bitte gib zuerst eine Zahl ein.','اكتب رقم أول.','Önce bir sayı yaz.');
+    HT.mine=n;HT.ok=near(n,g.a,2);const st=stats['calc#'+k]||{r:0,w:0};HT.ok?st.r++:st.w++;stats['calc#'+k]=st;store.set('stats',stats);sol();say(sayRes(HT.ok)+` ${tx('Lösung')}: ${dt(fmt(g.a)+' '+g.u)}`)};
+  $('#hshow').onclick=()=>{HT.ok=null;sol()};
+  if('ok' in HT)sol()}
+function home(keep){
+  const neu=(keep===true&&!!HT)||isNew();if(!neu)HT=null;else if(keep!==true)HT=null;
+  const big=(h,ic,t,d)=>`<a class="card ccard hbig" href="#${h}">${ic}<b>${tx(t)}</b><span>${tx(d)}</span></a>`;
+  const li=(h,ic,t,d)=>`<a class="card vrow" href="#${h}"><span class="play">${ic}</span><span class="t"><b>${tx(t)}</b><small>${tx(d)}</small></span><span class="chev">›</span></a>`;
+  app.innerHTML=`<div class="hcols"><div>${neu?homeTry():homeTop()}
+   <div class="cgrid hduo">${big('calc',I.calc,'Rechentrainer','Jedes Mal neue Zahlen, mit Lösungsweg.')}${big('case',I.case,'Fallstudien','Geschichten aus dem Taxi-Alltag. Du rechnest und entscheidest.')}</div>
+   <div class="list">${li('exam',I.exam,'Prüfungssimulation','Zwei Teile mit je 60 Minuten: Fragen, Fallstudien und Rechnen.')}${li('videos',I.video,'Videos','Ein kurzes Video zu jedem Kapitel.')}</div></div>
+   ${D.length?`<section class="hsub"><h2>${tx(neu?'Die Fächer der Prüfung':'Deine Fächer')}</h2><ol>${D.map((s,i)=>{const t=subjStats(s);return `<li><a href="#s-${s.id}"><span class="hn">${i+1}</span><span><b${LD}>${esc(s.de)}</b>${h2(s.ar,s.tr)}</span>${t.done?`<em class="${t.pct===100?'good':''}">${t.pct}%</em>`:''}</a></li>`}).join('')}</ol></section>`:''}</div>${NOTE()}`;
+  if(neu)bindTry();if(keep!==true)scrollTo(0,0);
 }
 function subjRow(s,i,href,extra){const t=subjStats(s);return `<a class="card subj" href="${href}">${subjIcon(s)}<span class="t"><b${LD}>${i+1}. ${esc(s.de)}</b>${s.locked?LOCKB():''}${h2(s.ar,s.tr)}<small>${extra||tx('{a} Kapitel · {b} Fragen',{a:s.sections.length,b:t.n})}</small><span class="sbar"><span class="trk"><i style="width:${t.pct}%"></i></span><em>${t.pct}%</em></span></span><span class="chev">›</span></a>`}
 function learn(){
   app.innerHTML=`<h1>${tx('Lernen')}</h1>${p2(D.length+' مادة · اختار مادة وابدأ',D.length+' ders · Bir ders seç ve başla')}<div class="list wide">${D.map((s,i)=>subjRow(s,i,'#s-'+s.id)).join('')}</div>`;scrollTo(0,0);
 }
+// Fallstudien-Links nachträglich einsetzen, ohne die Seite neu zu zeichnen
+const caseTab=(id,on)=>`<a href="#case-${id}"${on?' aria-current="page"':''}>${tx('Fälle')}</a>`;
+function addCaseLinks(id){if(!CASES.some(c=>c.subj===id)||app.querySelector(`a[href="#case-${id}"]`))return;
+  const n=app.querySelector('.seg');if(n)n.insertAdjacentHTML('beforeend',caseTab(id));
+  const q=app.querySelector('.btns .b.y');if(q)q.insertAdjacentHTML('afterend',`<a class="b" href="#case-${id}">${tx('Fallstudien')}</a>`)}
 function shead(s,tab){const i=D.indexOf(s);const nc=CASES.filter(c=>c.subj===s.id).length;return `<section class="shead"><div class="crumb"><a href="#learn">${tx('Lernen')}</a> › ${tx('Fach {a} von {b}',{a:i+1,b:D.length})}</div><h1${LD}>${esc(s.de)}</h1>${h2(s.ar,s.tr)}</section>
-  <nav class="seg" aria-label="${tx('Bereich')}"><a href="#s-${s.id}"${tab==='read'?' aria-current="page"':''}>${tx('Lesen')}</a><a href="#v-${s.id}"${tab==='video'?' aria-current="page"':''}>${tx('Videos')}</a><a href="#q-${s.id}">${tx('Quiz')}</a>${nc?`<a href="#case-${s.id}"${tab==='case'?' aria-current="page"':''}>${tx('Fälle')}</a>`:''}</nav>`}
+  <nav class="seg" aria-label="${tx('Bereich')}"><a href="#s-${s.id}"${tab==='read'?' aria-current="page"':''}>${tx('Lesen')}</a><a href="#v-${s.id}"${tab==='video'?' aria-current="page"':''}>${tx('Videos')}</a><a href="#q-${s.id}">${tx('Quiz')}</a>${nc?caseTab(s.id,tab==='case'):''}</nav>`}
 // Kapitel: standardmäßig offen; zugeklappte merkt sich die App je Fach (tp_chclosed)
 function subject(id,keep){
   const s=D.find(x=>x.id===id);if(!s)return home();
@@ -636,12 +575,20 @@ function takeSessionFromUrl(){const h=location.hash;if(!/access_token=/.test(h))
 
 // ÖFFENTLICHE TESTVERSION: alle Inhalte frei, ohne Login (Supabase pausiert). Für den Verkaufsstart wieder auf false setzen.
 const PUBLIC_MODE=true;
+const getJSON=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Object.assign(new Error('load'),{status:r.status});return r.json()};
 async function loadPublic(){
-  const get=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Object.assign(new Error('load'),{status:r.status});return r.json()};
-  const [d,v]=await Promise.all([get('content/data.json?v=2026-12-30b'),get('content/videos.json?v=2026-12-29')]);
-  D=Array.isArray(d.subjects)?d.subjects:[];V={subjects:(v&&v.subjects)||{}};
+  const d=await getJSON('content/data.json?v=2026-12-30b');
+  D=Array.isArray(d.subjects)?d.subjects:[];V={subjects:{}};VOK=false;
   ACC.sub=true;ACC.devLimit=false;CASES=[];CASE_META_OK=false;window.__offline=false;saveOffline();drawWM();
 }
+// Videoliste und Fallstudien laden erst, wenn eine Seite sie braucht.
+let VOK=true,vidP=null,srcP=null;
+function ensureVideos(){if(VOK)return Promise.resolve();
+  if(!vidP)vidP=getJSON('content/videos.json?v=2026-12-29').then(v=>{V={subjects:(v&&v.subjects)||{}};VOK=true;saveOffline()}).finally(()=>{vidP=null});
+  return vidP}
+function loadCases(){if(window.CASES_SRC)return Promise.resolve();
+  if(!srcP)srcP=new Promise((ok,no)=>{const e=document.createElement('script');e.src='content/cases.js?v=2026-12-30b';e.onload=ok;e.onerror=()=>{e.remove();no({code:'unavailable'})};document.head.append(e)}).finally(()=>{srcP=null});
+  return srcP}
 async function loadBundle(){
   if(PUBLIC_MODE)return loadPublic();
   let b;
@@ -649,7 +596,7 @@ async function loadBundle(){
   catch(e){if(e.status===401&&ACC.sess){saveSess(null);b=await rpc('get_bundle',{p_device:devId})}else throw e}
   if(b&&b.error==='rate_limit'){throw Object.assign(new Error('rate'),{rate:true})}
   ACC.sub=!!b.subscriber;ACC.devLimit=!!b.device_limit;
-  D=b.subjects||[];V={subjects:b.videos||{}};
+  D=b.subjects||[];V={subjects:b.videos||{}};VOK=true;
   CASES=[];CASE_META_OK=false;
   window.__offline=false;saveOffline();
   drawWM();
@@ -657,16 +604,17 @@ async function loadBundle(){
 // Offline: nur kostenlose Inhalte (frei zugängliche Fächer) + Titel der anderen Fächer werden lokal gemerkt.
 const FREE_OFFLINE=['pbefg'];
 function saveOffline(){try{const subs=D.map(s=>FREE_OFFLINE.includes(s.id)&&!s.locked?s:{id:s.id,de:s.de,ar:s.ar,tr:s.tr,locked:true,nq:s.locked?(s.nq||0):s.quiz.length,sections:s.sections.map(x=>({de:x.de,ar:x.ar,tr:x.tr})),quiz:[]});
-  const vids={};FREE_OFFLINE.forEach(k=>{if(V.subjects[k])vids[k]=V.subjects[k]});store.set('offline',{t:Date.now(),subjects:subs,videos:vids})}catch(e){}}
+  const old=VOK?null:store.get('offline',null),vids=(old&&old.videos)||{};FREE_OFFLINE.forEach(k=>{if(V.subjects[k])vids[k]=V.subjects[k]});store.set('offline',{t:Date.now(),subjects:subs,videos:vids})}catch(e){}}
 function useOffline(){const o=store.get('offline',null);if(!o||!Array.isArray(o.subjects)||!o.subjects.length)return false;
-  D=o.subjects;V={subjects:o.videos||{}};ACC.sub=false;ACC.devLimit=false;CASES=[];window.__offline=true;drawWM();return true}
+  D=o.subjects;V={subjects:o.videos||{}};VOK=true;ACC.sub=false;ACC.devLimit=false;CASES=[];window.__offline=true;drawWM();return true}
 function offlineBar(){return window.__offline?`<div class="card offbar"><b>Offline</b> – ${tx('Nur kostenlose Inhalte (Fach 1) und der Rechentrainer sind verfügbar. Für alle Inhalte, Login und Fallstudien bitte Internet einschalten.')} <button class="b o" type="button" onclick="location.reload()">${tx('Neu verbinden')}</button></div>`:''}
 function drawWM(){const el=$('#wm');if(!el)return;const em=ACC.sub&&ACC.sess&&ACC.sess.user&&ACC.sess.user.email;
   if(!em){el.style.display='none';el.innerHTML='';return}
   let h='';for(let y=0;y<14;y++)for(let x=0;x<5;x++)h+=`<span style="left:${x*24-6+(y%2)*12}%;top:${y*8}%">${esc(em)}</span>`;el.innerHTML=h;el.style.display='block'}
 async function boot(){
   takeSessionFromUrl();
-  try{await loadBundle();migrateProgressKeys();window.__booted=true;route();if(ACC.sub)ensureCaseMeta().then(()=>{if(/^(#home|#s-|#case|#?$)/.test(location.hash||'#home'))route()}).catch(()=>{})}
+  if(curHash()==='home'&&isNew()){home();nav();legalFoot()} // Neue Besucher sehen Satz und Aufgabe sofort, die Fächer kommen nach
+  try{await loadBundle();migrateProgressKeys();window.__booted=true;route(!!HT&&curHash()==='home')}
   catch(e){if(!e.rate&&!e.status&&useOffline()){console.warn('offline',e);migrateProgressKeys();window.__booted=true;route();return}console.error(e);app.innerHTML=(e.rate?`<h1>${tx('Kurze Pause')}</h1><p>${tx('Zu viele Abrufe in kurzer Zeit. Bitte versuche es in einer Stunde wieder.')}</p>`:`<h1>${tx('Keine Verbindung')}</h1><p>${tx('Die Lerninhalte konnten nicht geladen werden. Bitte prüfe deine Internetverbindung und lade die Seite neu.')}</p>`)+`<div class="row"><button class="b y" onclick="location.reload()">${tx('Neu laden')}</button></div>`}
 }
 
@@ -925,7 +873,7 @@ function drawQ(keep){
 function endQuiz(keep){
   saveQ();if(!keep)say('');
   const p=Math.round(Q.score/Q.list.length*100),pass=p>=60;
-  app.innerHTML=`<div class="crumb"><a href="#home">${tx('Start')}</a> › ${Q.title==='Fehler wiederholen'?tx(Q.title):dt(Q.title)}</div><h1>${tx('Ergebnis')}</h1><section class="xi">${ring(p)}<p class="strong">${tx('{a} von {b} richtig',{a:Q.score,b:Q.list.length})}</p></section>
+  app.innerHTML=`<div class="crumb"><a href="#home">${tx('Start')}</a> › ${Q.title==='Fehler wiederholen'?tx(Q.title):dt(Q.title)}</div><h1>${tx('Ergebnis')}</h1><section class="xi"><p class="big">${p} %</p><p class="strong">${tx('{a} von {b} richtig',{a:Q.score,b:Q.list.length})}</p></section>
   <div class="res"><div><b>${Q.list.length}</b><small>${tx('Fragen')}</small></div><div><b class="good">${Q.score}</b><small>${tx('Richtig')}</small></div><div><b class="bad">${Q.list.length-Q.score}</b><small>${tx('Falsch')}</small></div></div>
   <div class="pass${pass?'':' no'}"><span class="dot">${pass?'✓':'!'}</span><span><b>${tx(pass?'Bestanden!':'Noch nicht bestanden')}</b></span></div>
   <p>${tx(pass?'Gut gemacht – wiederhole jetzt deine Fehler.':'Da geht noch mehr: lies die Erklärungen noch einmal und versuche es erneut.')}</p>
@@ -1245,7 +1193,7 @@ function caseApiLocal(body){
   return {v:1,meta:pickMeta(c),story:d.story,arStory:d.arStory||'',trStory:d.trStory||'',qs};
 }
 async function caseApi(body){
-  if(PUBLIC_MODE)return caseApiLocal(body);
+  if(PUBLIC_MODE){await loadCases();return caseApiLocal(body)}
   if(!ACC.sess)throw {code:'login'};
   await refreshIfNeeded();if(!ACC.sess)throw {code:'login'};
   let r;try{r=await fetch(CASE_FN,{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+ACC.sess.access_token},body:JSON.stringify({...body,device:devId})})}catch(e){throw {code:'unavailable'}}
@@ -1361,13 +1309,17 @@ function setTitle(h){
 function route(keep){
   if(!window.__booted)return;
   const h=curHash();
+  if(/^(videos$|v-|p-)/.test(h)&&!VOK){app.innerHTML=`<p class="hint">${tx('Lädt …')}</p>`;nav();
+    ensureVideos().then(()=>{if(curHash()===h)route(keep)},()=>{if(curHash()===h){app.innerHTML=`<h1>${tx('Keine Verbindung')}</h1><p>${tx('Bitte prüfe deine Internetverbindung und versuche es noch einmal.')}</p><div class="row"><button class="b y" type="button" data-retry>${tx('Erneut versuchen')}</button></div>`;legalFoot()}});return}
+  // Der Reiter „Fälle“ braucht die Liste der Fallstudien: Seite zeigen, dann ergänzen
+  if(/^(s-|v-)/.test(h)&&ACC.sub&&!CASE_META_OK)ensureCaseMeta().then(()=>{if(curHash()===h)addCaseLinks(h.slice(2))}).catch(()=>{});
   if((Q&&Q.h!==h)||h==='exam')dropQ();else if(!Q&&!(Q=loadQ(h)))saveQ();
   if(h!=='exam')clearInterval(xTick);
   // schmale Textbreite am Desktop; Rechtstexte, Preise und Vertragsformulare bleiben Deutsch (rechtlich maßgeblich)
   app.classList.toggle('narrow',/^(q-|wrong$|exam$|calc$|c-|login$|kontakt$)/.test(h));
   const deOnly=/^(impressum|datenschutz|agb|widerrufsbelehrung|abo|kuendigen|widerrufen)$/.test(h);
   if(deOnly){app.lang='de';app.dir='ltr'}else{app.removeAttribute('lang');app.removeAttribute('dir')}
-  if(Q)drawQ(keep===true);else if(h==='home')home();else if(h==='exam')exam(keep===true);else if(h==='calc')calc(keep===true);else if(h==='wrong')wrong();
+  if(Q)drawQ(keep===true);else if(h==='home')home(keep===true);else if(h==='exam')exam(keep===true);else if(h==='calc')calc(keep===true);else if(h==='wrong')wrong();
   else if(h==='learn')learn();else if(h==='case')caseList();else if(h==='videos')videos();else if(h==='about')about();else if(h==='konto')konto();else if(h==='login')login();else if(h==='abo')abo();else if(h==='kontakt')kontakt();else if(['impressum','datenschutz','agb','widerrufsbelehrung'].includes(h))legal(h);else if(h==='kuendigen')kuendigen();else if(h==='widerrufen')widerrufen();
   else if(h.startsWith('case-'))caseList(h.slice(5));else if(h.startsWith('c-'))caseRun(h.slice(2),keep===true);
   else if(h.startsWith('s-'))subject(h.slice(2),keep===true);else if(h.startsWith('q-'))quizFor(h.slice(2));
