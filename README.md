@@ -19,6 +19,7 @@ Lern-App für die Fachkundeprüfung Taxi- und Mietwagenverkehr (Unternehmerschei
 | `robots.txt`, `sitemap.xml`, `img/og.jpg` | Suchmaschinen und Link-Vorschau; Adresse bei eigener Domain anpassen (auch in `index.html`) |
 | `fonts/` | Selbst gehostete Schriften (keine Google-Fonts-Abrufe) |
 | `img/founder.jpg` | Foto für „Über uns“ |
+| `DESIGN.md` | Design-Regeln: Farben, Schriftgrößen, Abstände, Bewegung |
 
 **Nicht im Repository** (absichtlich): Fragen, Lerntexte, Fallstudien, Video-Links. Sie liegen in Supabase und werden erst nach der Zugriffsprüfung ausgeliefert.
 
