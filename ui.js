@@ -214,7 +214,6 @@ window.UI_TEXT={
 'Lösungen Teil 1':['حلول القسم الأول','1. bölüm çözümleri'],
 'Lösungen Teil 2':['حلول القسم الثاني','2. bölüm çözümleri'],
 // Rechentrainer und Fallstudien
-'Hier steht nach dem Prüfen der Lösungsweg.':['هون بيظهر الحل خطوة بخطوة بعد ما تكبس «تحقّق».','Kontrol ettikten sonra çözüm yolu burada görünür.'],
 'Lösungsweg – Schritt für Schritt':['الحل خطوة بخطوة','Adım adım çözüm'],
 'Schritt für Schritt':['خطوة بخطوة','Adım adım'],
 'Warum?':['ليش؟','Neden?'],
