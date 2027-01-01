@@ -1,6 +1,6 @@
 // Service worker – offline cache for the app shell (same origin only).
 // Bump VERSION whenever any precached file changes; old caches of THIS app are removed on activate.
-const VERSION = '2027-01-01-erklaerungen';
+const VERSION = '2027-01-01-liste1-erklaerungen';
 const PREFIX = 'cabro-static-';
 const CACHE = PREFIX + VERSION;
 const LEGACY = ['taxi-v1']; // cache name used before Phase 0
@@ -8,21 +8,22 @@ const PRECACHE = [
   './', 'index.html', 'legal.js', 'ui.js', 'manifest.json', 'icon.svg', 'img/icon-192.png', 'img/icon-512.png', 'img/apple-touch-icon.png', 'img/founder.jpg',
   'fonts/fonts.css',
   'fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2',
-  'fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2',
   'fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2',
-  'fonts/plus-jakarta-sans-latin-500-normal.woff2',
-  'fonts/plus-jakarta-sans-latin-600-normal.woff2',
-  'fonts/plus-jakarta-sans-latin-700-normal.woff2',
-  'fonts/plus-jakarta-sans-latin-800-normal.woff2',
-  'fonts/plus-jakarta-sans-latin-ext-500-normal.woff2',
-  'fonts/plus-jakarta-sans-latin-ext-600-normal.woff2',
-  'fonts/plus-jakarta-sans-latin-ext-700-normal.woff2',
-  'fonts/plus-jakarta-sans-latin-ext-800-normal.woff2'
+  'fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2',
+  'fonts/source-sans-3-latin-400-normal.woff2',
+  'fonts/source-sans-3-latin-600-normal.woff2',
+  'fonts/source-sans-3-latin-700-normal.woff2',
+  'fonts/source-sans-3-latin-ext-400-normal.woff2',
+  'fonts/source-sans-3-latin-ext-600-normal.woff2',
+  'fonts/source-sans-3-latin-ext-700-normal.woff2'
 ];
+// Lerninhalte für offline mitladen. Fehlt eine Datei, installiert der Service Worker trotzdem.
+const CONTENT = ['content/data.json', 'content/cases.js', 'content/videos.json'];
 
 self.addEventListener('install', e => {
   // cache:'reload' = always fetch fresh files from the server, never from the browser's HTTP cache
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE.map(u => new Request(u, { cache: 'reload' })))
+    .then(() => Promise.all(CONTENT.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {}))))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
