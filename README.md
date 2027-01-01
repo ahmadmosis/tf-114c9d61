@@ -15,8 +15,9 @@ Lern-App für die Fachkundeprüfung Taxi- und Mietwagenverkehr (Unternehmerschei
 | `index.html` | Die ganze App: CSS, HTML-Gerüst und JavaScript (Router, Sprachen, Quiz, Rechentrainer, Fallstudien-Anzeige, Konto, Login) |
 | `legal.js` | Rechtstexte (Impressum, Datenschutz, AGB, Widerrufsbelehrung) und Anbieterdaten – **Entwurf mit Platzhaltern** |
 | `sw.js` | Service Worker (Cache des App-Gerüsts) |
-| `manifest.json`, `icon.svg`, `img/icon-*.png`, `img/apple-touch-icon.png` | Installation als App (ein Logo: goldene Kappe wie im Kopf der App) |
+| `manifest.json`, `icon.svg`, `img/icon-*.png`, `img/apple-touch-icon.png` | Installation als App (ein Logo: goldene Kappe) |
 | `robots.txt`, `sitemap.xml`, `img/og.jpg` | Suchmaschinen und Link-Vorschau; Adresse bei eigener Domain anpassen (auch in `index.html`) |
+| `DESIGN.md` | Regeln für Farben, Schrift, Abstände und Bedienelemente |
 | `fonts/` | Selbst gehostete Schriften (keine Google-Fonts-Abrufe) |
 | `img/founder.jpg` | Foto für „Über uns“ |
 
