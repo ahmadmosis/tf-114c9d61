@@ -63,4 +63,4 @@ Offen (Entscheidung nötig):
 - Nach Merge: Strg+Umschalt+R; bei Dateiänderungen `VERSION` in `sw.js` erhöhen.
 - Neue Videos: Ahmad lädt sie selbst in den R2-Bucket (gleiche Ordnerstruktur wie auf dem PC), danach werden sie in den Datenbank-Inhalt verlinkt.
 - Videoerstellung: geplante Aufgabe „IHK Videos – 2x täglich“ (13:47 und 19:47) erzeugt NotebookLM-Videos auf Ahmads Windows-PC.
-- Design: „Die Liste“ (weiß, schwarze Schrift, Taxi-Gelb für den nächsten Schritt), von Ahmad am 01.01.2027 ausgewählt. Regeln: `DESIGN.md`.
+- Design: aktuell „Navy Gold“ (Nachtblau, Gold, grüner Fortschritt) nach Ahmads Vorlage.
