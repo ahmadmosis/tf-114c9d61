@@ -550,7 +550,7 @@ function takeSessionFromUrl(){const h=location.hash;if(!/access_token=/.test(h))
 const PUBLIC_MODE=true;
 const getJSON=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Object.assign(new Error('load'),{status:r.status});return r.json()};
 async function loadPublic(){
-  const d=await getJSON('content/data.json?v=2026-12-30b');
+  const d=await getJSON('content/data.json?v=2027-01-01b');
   D=Array.isArray(d.subjects)?d.subjects:[];V={subjects:{}};VOK=false;
   ACC.sub=true;ACC.devLimit=false;CASES=[];CASE_META_OK=false;window.__offline=false;saveOffline();drawWM();
 }
@@ -796,7 +796,7 @@ function about(){
 // ---------- Quiz engine ----------
 let Q=null;
 // explanation: German always (if available) + chosen 2nd language
-const qex=q=>`${q.ex_de?`<div class="expl"${LD}>${esc(q.ex_de)}</div>`:''}${x2(q.ex,q.ex_tr,'l2x')}${lang==='de'&&!q.ex_de?`<div class="ar l2x">${esc(q.ex)}</div>`:''}`;
+const qex=q=>{const de=q.why_de||q.ex_de,ar=q.why_ar||q.ex,tr=q.why_tr||q.ex_tr;return `${de?`<div class="expl"${LD} style="white-space:pre-line">${esc(de)}</div>`:''}${x2(ar,tr,'l2x')}${lang==='de'&&!de?`<div class="ar l2x">${esc(ar)}</div>`:''}`};
 // Laufendes Quiz merken (sessionStorage, nur dieser Tab): übersteht Sprachwechsel und Neuladen, endet beim Verlassen der Seite #q-… / #wrong. Die Prüfungssimulation hat ihren eigenen Speicher (tp_examrun).
 const curHash=()=>location.hash.slice(1)||'home';
 function saveQ(){try{if(!Q)return sessionStorage.removeItem('tp_quiz');
@@ -820,8 +820,8 @@ function drawQ(keep){
   ${it.sname?`<div class="hint"${LD}>${esc(it.sname)}</div>`:''}<h1 class="q"${LD}>${esc(q.q)}</h1><p class="qh">${tx(multi?'Mehrere Antworten richtig':'Eine Antwort richtig')}</p>
   <form id="qf"><div class="opts">${order.map(k=>`<label class="opt"${LD} data-k="${k}"><input type="${multi?'checkbox':'radio'}" name="a" value="${k}"><span>${esc(q.o[k])}</span></label>`).join('')}</div>
   <div id="fb"></div><button class="tgl" id="reveal" type="button">${tx('Antwort anzeigen')}</button><button class="bar" id="go" type="submit">${tx('Prüfen')}</button></form>`;
-  // Der Knopf steht fest unten; die Erklärung ins Bild holen, falls sie dahinter liegt
-  const seeFb=()=>{$('#go').focus({preventScroll:true});$('#fb').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+  // Der Knopf steht fest unten; die Erklärung ins Bild holen. Ist sie lang, oben bei Richtig/Falsch beginnen
+  const seeFb=()=>{$('#go').focus({preventScroll:true});const f=$('#fb');f.style.scrollMarginTop='calc(var(--hh,72px) + 8px)';f.scrollIntoView({block:f.offsetHeight<innerHeight*.45?'nearest':'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
   const boxes=()=>[...app.querySelectorAll('#qf input')];
   // zeigt das Ergebnis an – nach dem Klick und beim Wiederherstellen (ohne erneut zu zählen)
   const mark=()=>{const chk=Q.answered==='check',sel=Q.sel,ok=sel.length===q.c.length&&sel.every(k=>q.c.includes(k));
