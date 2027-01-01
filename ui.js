@@ -29,14 +29,14 @@ window.UI_TEXT={
 // Startseite
 'Rechnen und Fälle üben für die Taxi- und Mietwagenprüfung':['تدرّب على الحساب والحالات لامتحان التاكسي والـ Mietwagen','Taksi ve Mietwagen sınavı için hesap ve vaka çalış'],
 'Auf Deutsch, mit Hilfe auf Arabisch und Türkisch.':['بالألماني، مع شرح بالعربي والتركي.','Almanca, Türkçe ve Arapça yardımla.'],
-'Probier gleich eine Aufgabe':['جرّب مسألة هلّق','Hemen bir soru dene'],
+'Beispielaufgabe':['مسألة للتجربة','Örnek soru'],
 'Noch eine Aufgabe':['مسألة تانية','Bir soru daha'],
 'Hier warst du zuletzt':['هون وقفت آخر مرة','En son buradaydın'],
 'Als Nächstes':['المادة التالية','Sıradaki ders'],
 'Deine Prüfung läuft':['امتحانك لسا شغّال','Sınavın devam ediyor'],
 '{a} von {b} Fragen richtig':['{a} من {b} سؤال صح','{b} sorudan {a} doğru'],
-'Jedes Mal neue Zahlen, mit Lösungsweg.':['كل مرة أرقام جديدة، مع الحل خطوة بخطوة.','Her seferinde yeni sayılar, çözüm yolu da var.'],
-'Geschichten aus dem Taxi-Alltag. Du rechnest und entscheidest.':['قصص من شغل التاكسي. بتحسب وبتقرّر.','Taksi işinden hikâyeler. Hesaplar ve karar verirsin.'],
+'13 Aufgabentypen mit Lösungsweg':['13 نوع مسائل مع الحل خطوة بخطوة','Çözüm yoluyla 13 soru tipi'],
+'19 Fälle aus dem Betriebsalltag':['19 حالة من الشغل اليومي','Günlük işten 19 vaka'],
 'Ein kurzes Video zu jedem Kapitel.':['فيديو قصير لكل فصل.','Her bölüm için kısa bir video.'],
 'Die Fächer der Prüfung':['مواد الامتحان','Sınavın dersleri'],
 'Weiterlernen':['كمّل التعلّم','Kaldığın yerden devam'],
@@ -148,8 +148,8 @@ window.UI_TEXT={
 'Bestanden!':['نجحت!','Geçtin!'],
 'Noch nicht bestanden':['لسا ما نجحت','Henüz geçemedin'],
 'Gut gemacht – wiederhole jetzt deine Fehler.':['منيح! كمّل هيك، وارجع للأسئلة اللي غلطت فيها.','Güzel! Şimdi yanlış yaptığın soruları tekrarla.'],
-'Da geht noch mehr: lies die Erklärungen noch einmal und versuche es erneut.':['لسا بدها تدريب. اقرأ الشرح مرة تانية وجرّب كمان مرة.','Biraz daha çalışmak lazım. Açıklamaları tekrar oku ve yeniden dene.'],
-'Nochmal':['مرة تانية','Tekrar'],
+'Lies die Erklärungen noch einmal und versuche es dann erneut.':['لسا بدها تدريب. اقرأ الشرح مرة تانية وجرّب كمان مرة.','Biraz daha çalışmak lazım. Açıklamaları tekrar oku ve yeniden dene.'],
+'Noch einmal üben':['مرة تانية','Tekrar'],
 'Keine offenen Fehler':['ما في أخطاء باقية','Açık yanlış yok'],
 // Prüfungssimulation
 'Prüfungssimulation':['امتحان تجريبي','Deneme sınavı'],
@@ -222,5 +222,8 @@ window.UI_TEXT={
 'zuletzt {a} von {b} richtig':['آخر مرة {a} صح من {b}','son sefer {b} içinden {a} doğru'],
 'Lies die Geschichte genau. Alle Zahlen, die du brauchst, stehen im Text.':['اقرأ القصة منيح. كل الأرقام اللي بتحتاجها موجودة بالنص.','Hikâyeyi dikkatle oku. İhtiyacın olan tüm sayılar metinde var.'],
 'Gleicher Fall, neue Zahlen':['نفس الحالة بأرقام جديدة','Aynı vaka, yeni sayılar'],
-'Alle Fallstudien':['كل دراسات الحالة','Tüm vaka çalışmaları']
+'Alle Fallstudien':['كل دراسات الحالة','Tüm vaka çalışmaları'],
+'Teil':['القسم','Bölüm'],'Inhalt':['المحتوى','İçerik'],'Zeit':['الوقت','Süre'],'Punkte':['النقاط','Puan'],
+'Vertrag und Abo':['العقد والاشتراك','Sözleşme ve abonelik'],'Hilfe':['المساعدة','Yardım'],'Rechtliches':['معلومات قانونية','Yasal bilgiler'],
+'Insgesamt: {a} von {b} Fragen bearbeitet, {c} Prüfungen abgeschlossen':['بالمجموع: جاوبت {a} من {b} سؤال، وخلّصت {c} امتحان','Toplam: {b} sorudan {a} çözüldü, {c} sınav tamamlandı']
 };

@@ -12,11 +12,12 @@ Alle Werte stehen als CSS-Variablen in `index.html` unter `:root`. Neue Stile be
 | `--line` | `#2A3F6B` | Trennlinien, Balken-Hintergrund (nur Deko) |
 | `--edge` | `#6680B8` | Rand von allem, was man anklicken oder ausfüllen kann (mindestens 3:1) |
 | `--ink` / `--mute` | `#F3F5FA` / `#A9B5CF` | Text / Nebentext |
-| `--gold`, `--on-gold` | `#F2B630`, `#1A1405` | die eine Hauptaktion, Text darauf |
+| `--gold`, `--gold-hi`, `--on-gold` | `#F2B630`, `#FFC94F`, `#1A1405` | goldene Flächen, Maus darüber, Text darauf |
+| `--side` | `#0D1A33` | Kopfzeile und Seitenmenü am Computer |
 | `--green`, `--green-bg` | `#2BD46B`, `#0F3A2A` | richtig, Fortschritt |
 | `--red`, `--red-bg` | `#FF7B7B`, `#3A1A24` | falsch, Fehler |
 
-- Gold als Fläche: ein Knopf pro Ansicht (`.b.y`). „Ausgewählt“ heißt weißer Text und eine dünne goldene Linie.
+- Gold als Fläche: aktiver Menüpunkt, gewählte Sprache, gewählter Reiter, Hauptknopf (`.b.y`) und die Kacheln Rechentrainer und Fallstudien. Diese Flächen bleiben golden (Entscheidung vom 31.12.2026).
 - Grün und Rot nur für richtig und falsch (Grün auch für den Fortschritt), immer mit Wort oder Zeichen dazu.
 - Keine Verläufe, keine Schatten, keine Unschärfe.
 
@@ -30,15 +31,16 @@ Plus Jakarta Sans für Deutsch und Türkisch, IBM Plex Sans Arabic für Arabisch
 | `--fs-m` | 17 px (arabische Oberfläche 18 px) | Text, Knöpfe, Antworten |
 | `--fs-l` | 20 px | Zwischentitel, Frage |
 | `--fs-xl` | 26 px | Seitentitel am Handy |
-| `--fs-2xl` | 36 px | Seitentitel am Computer, große Zahl |
+| `--fs-2xl` | 30 px | Seitentitel am Computer, große Zahl |
 
 Arabischer Text bekommt mehr Zeilenhöhe als deutscher.
 
 ## Abstand und Form
 
 - Abstände: `--s1` bis `--s7` = 4, 8, 12, 16, 24, 32, 48 px. Nichts dazwischen.
-- Ecken: 12 px für Karten, 8 px für Knöpfe und Felder.
-- Karten nur für etwas Abgeschlossenes (Aufgabe, Geschichte, Formular). Listen bekommen Trennlinien.
+- Ecken: 8 px für Karten, 6 px für Knöpfe und Felder.
+- Karten nur für etwas Abgeschlossenes (Aufgabe, Geschichte, Formular). Listen bekommen Trennlinien, Fächer und Prüfungsteile stehen in Tabellen.
+- Icons als SVG aus `I` in `index.html`, keine Emojis.
 - Klickflächen mindestens 44 × 44 px (`--tap`).
 - Text höchstens 700 px breit (`--text`), Seite höchstens 1040 px (`--page`). Ab 1000 px Seitenmenü statt Leiste unten.
 

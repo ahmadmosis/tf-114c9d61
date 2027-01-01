@@ -17,9 +17,9 @@ Lern-App für die Fachkundeprüfung Taxi- und Mietwagenverkehr (Unternehmerschei
 | `sw.js` | Service Worker (Cache des App-Gerüsts) |
 | `manifest.json`, `icon.svg`, `img/icon-*.png`, `img/apple-touch-icon.png` | Installation als App (ein Logo: goldene Kappe wie im Kopf der App) |
 | `robots.txt`, `sitemap.xml`, `img/og.jpg` | Suchmaschinen und Link-Vorschau; Adresse bei eigener Domain anpassen (auch in `index.html`) |
+| `DESIGN.md` | Regeln für Farben, Schrift, Abstände und Bedienelemente |
 | `fonts/` | Selbst gehostete Schriften (keine Google-Fonts-Abrufe) |
 | `img/founder.jpg` | Foto für „Über uns“ |
-| `DESIGN.md` | Design-Regeln: Farben, Schriftgrößen, Abstände, Bewegung |
 
 **Nicht im Repository** (absichtlich): Fragen, Lerntexte, Fallstudien, Video-Links. Sie liegen in Supabase und werden erst nach der Zugriffsprüfung ausgeliefert.
 
