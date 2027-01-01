@@ -495,6 +495,8 @@ const OK=()=>tx('Richtig!')+' ✓';
 const NO=()=>tx('Leider falsch')+' ✗';
 const need=(el,de,ar,tr)=>{if(!el)return;el.innerHTML=`<p class="need" role="alert">${esc(pick2(de,ar,tr))}</p>`};
 const showBtn=b=>{if(!b)return;try{b.focus({preventScroll:true})}catch(e){b.focus()}const sm=matchMedia('(prefers-reduced-motion: reduce)').matches;b.scrollIntoView({block:'center',behavior:sm?'auto':'smooth'})};
+// Lange Erklärung: oben beginnen (Richtig/Falsch sichtbar), sonst wie bisher den Knopf zeigen
+const showFb=()=>{const f=$('#fb'),b=$('#go');if(f.offsetHeight<innerHeight*.45)return showBtn(b);b.focus({preventScroll:true});f.style.scrollMarginTop='calc(var(--hh,72px) + 8px)';f.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 // Screenreader: Ergebnis nach „Prüfen“ ansagen (eigener Live-Bereich, bleibt beim Neuzeichnen stehen)
 let liveT=0;
 const say=html=>{const el=$('#live');if(!el)return;clearTimeout(liveT);el.innerHTML='';if(html)liveT=setTimeout(()=>{el.innerHTML=html},150)};
@@ -704,7 +706,7 @@ function takeSessionFromUrl(){const h=location.hash;if(!/access_token=/.test(h))
 const PUBLIC_MODE=true;
 async function loadPublic(){
   const get=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Object.assign(new Error('load'),{status:r.status});return r.json()};
-  const [d,v]=await Promise.all([get('content/data.json?v=2026-12-30b'),get('content/videos.json?v=2026-12-29')]);
+  const [d,v]=await Promise.all([get('content/data.json?v=2027-01-01b'),get('content/videos.json?v=2026-12-29')]);
   D=Array.isArray(d.subjects)?d.subjects:[];V={subjects:(v&&v.subjects)||{}};
   ACC.sub=true;ACC.devLimit=false;CASES=[];CASE_META_OK=false;window.__offline=false;saveOffline();drawWM();
 }
@@ -944,7 +946,7 @@ function about(){
 // ---------- Quiz engine ----------
 let Q=null;
 // explanation: German always (if available) + chosen 2nd language
-const qex=q=>`${q.ex_de?`<div class="expl"${LD} style="margin-top:8px">${esc(q.ex_de)}</div>`:''}${x2(q.ex,q.ex_tr,'l2x')}${lang==='de'&&!q.ex_de?`<div class="ar l2x">${esc(q.ex)}</div>`:''}`;
+const qex=q=>{const de=q.why_de||q.ex_de,ar=q.why_ar||q.ex,tr=q.why_tr||q.ex_tr;return `${de?`<div class="expl"${LD} style="margin-top:8px;white-space:pre-line">${esc(de)}</div>`:''}${x2(ar,tr,'l2x')}${lang==='de'&&!de?`<div class="ar l2x">${esc(ar)}</div>`:''}`};
 // Laufendes Quiz merken (sessionStorage, nur dieser Tab): übersteht Sprachwechsel und Neuladen, endet beim Verlassen der Seite #q-… / #wrong. Die Prüfungssimulation hat ihren eigenen Speicher (tp_examrun).
 const curHash=()=>location.hash.slice(1)||'home';
 function saveQ(){try{if(!Q)return sessionStorage.removeItem('tp_quiz');
@@ -983,8 +985,8 @@ function drawQ(keep){
     Q.sel=sel;Q.answered='check';const ok=mark();
     const st=stats[it.id]||{r:0,w:0};ok?st.r++:st.w++;st.last=ok;stats[it.id]=st;store.set('stats',stats);
     if(ok)Q.score++;$('#qsc').textContent=tx('{n} richtig',{n:Q.score});
-    saveQ();say(sayRes(ok)+(ok?'':saySol(q.o,q.c)));showBtn($('#go'))};
-  $('#reveal').onclick=()=>{if(Q.answered)return;Q.answered='show';mark();saveQ();say(saySol(q.o,q.c));showBtn($('#go'))};
+    saveQ();say(sayRes(ok)+(ok?'':saySol(q.o,q.c)));showFb()};
+  $('#reveal').onclick=()=>{if(Q.answered)return;Q.answered='show';mark();saveQ();say(saySol(q.o,q.c));showFb()};
   if(Q.answered)mark();
   saveQ();if(!keep){say('');scrollTo(0,0)}
 }
