@@ -706,7 +706,7 @@ function takeSessionFromUrl(){const h=location.hash;if(!/access_token=/.test(h))
 const PUBLIC_MODE=true;
 async function loadPublic(){
   const get=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Object.assign(new Error('load'),{status:r.status});return r.json()};
-  const [d,v]=await Promise.all([get('content/data.json?v=2027-01-01b'),get('content/videos.json?v=2026-12-29')]);
+  const [d,v]=await Promise.all([get('content/data.json?v=2027-01-01c'),get('content/videos.json?v=2026-12-29')]);
   D=Array.isArray(d.subjects)?d.subjects:[];V={subjects:(v&&v.subjects)||{}};
   ACC.sub=true;ACC.devLimit=false;CASES=[];CASE_META_OK=false;window.__offline=false;saveOffline();drawWM();
 }
@@ -945,8 +945,12 @@ function about(){
 
 // ---------- Quiz engine ----------
 let Q=null;
+// Auflösung: Frage und Optionen übersetzt (nur AR/TR, erst nach dem Antworten). Zeichen hängen am Originalindex, Reihenfolge wie auf dem Bildschirm
+const qtr=(q,sel,order)=>{if(lang==='de')return '';const a=lang==='ar',t=a?q.q_ar:q.q_tr,o=a?q.o_ar:q.o_tr;if(!t||!Array.isArray(o)||o.length!==q.o.length)return '';
+  const li=k=>{const r=q.c.includes(k),w=!r&&Array.isArray(sel)&&sel.includes(k);return `<li class="${r?'g':w?'r':''}" style="display:flex;gap:8px"><span style="flex:none;width:1em"${r||w?'':' aria-hidden="true"'}>${r?'✓':w?'✗':'–'}</span><span style="min-width:0">${esc(o[k])}</span></li>`};
+  return `<div class="${a?'ar':'tr2'} l2x" lang="${lang}"${a?' dir="rtl"':''} style="white-space:normal"><b>${a?'السؤال بالعربي:':'Soru (Türkçe):'}</b><div>${esc(t)}</div><ul class="xans">${(order||q.o.map((_,k)=>k)).map(li).join('')}</ul></div>`};
 // explanation: German always (if available) + chosen 2nd language
-const qex=q=>{const de=q.why_de||q.ex_de,ar=q.why_ar||q.ex,tr=q.why_tr||q.ex_tr;return `${de?`<div class="expl"${LD} style="margin-top:8px;white-space:pre-line">${esc(de)}</div>`:''}${x2(ar,tr,'l2x')}${lang==='de'&&!de?`<div class="ar l2x">${esc(ar)}</div>`:''}`};
+const qex=(q,sel,order)=>{const de=q.why_de||q.ex_de,ar=q.why_ar||q.ex,tr=q.why_tr||q.ex_tr;return `${qtr(q,sel,order)}${de?`<div class="expl"${LD} style="margin-top:8px;white-space:pre-line">${esc(de)}</div>`:''}${x2(ar,tr,'l2x')}${lang==='de'&&!de?`<div class="ar l2x">${esc(ar)}</div>`:''}`};
 // Laufendes Quiz merken (sessionStorage, nur dieser Tab): übersteht Sprachwechsel und Neuladen, endet beim Verlassen der Seite #q-… / #wrong. Die Prüfungssimulation hat ihren eigenen Speicher (tp_examrun).
 const curHash=()=>location.hash.slice(1)||'home';
 function saveQ(){try{if(!Q)return sessionStorage.removeItem('tp_quiz');
@@ -976,8 +980,8 @@ function drawQ(keep){
   // zeigt das Ergebnis an – nach dem Klick und beim Wiederherstellen (ohne erneut zu zählen)
   const mark=()=>{const chk=Q.answered==='check',sel=Q.sel,ok=sel.length===q.c.length&&sel.every(k=>q.c.includes(k));
     app.querySelectorAll('.opt').forEach(l=>{const k=+l.dataset.k;l.querySelector('input').disabled=true;if(q.c.includes(k))l.classList.add('right');else if(chk&&sel.includes(k))l.classList.add('wrong')});
-    $('#fb').innerHTML=chk?`<div class="fb ${ok?'ok':'no'}"><b>${ok?OK():NO()}</b>${qex(q)}</div>`
-      :`<div class="fb" style="background:#0F1D3A;border:1px solid var(--line)"><b>${tx(q.c.length>1?'Richtige Antworten':'Richtige Antwort')}</b>${q.c.map(k=>`<div${LD}>✓ ${esc(q.o[k])}</div>`).join('')}${qex(q)}</div>`;
+    $('#fb').innerHTML=chk?`<div class="fb ${ok?'ok':'no'}"><b>${ok?OK():NO()}</b>${qex(q,sel,order)}</div>`
+      :`<div class="fb" style="background:#0F1D3A;border:1px solid var(--line)"><b>${tx(q.c.length>1?'Richtige Antworten':'Richtige Antwort')}</b>${q.c.map(k=>`<div${LD}>✓ ${esc(q.o[k])}</div>`).join('')}${qex(q,null,order)}</div>`;
     $('#reveal').hidden=true;$('#go').textContent=tx(Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis');return ok};
   boxes().forEach(x=>{x.checked=Q.sel.includes(+x.value);x.onchange=()=>{Q.sel=boxes().filter(y=>y.checked).map(y=>+y.value);saveQ()}});
   $('#qf').onsubmit=e=>{e.preventDefault();if(Q.answered){Q.i++;Q.answered=false;Q.sel=[];return drawQ()}
@@ -1142,7 +1146,7 @@ function examResult(keep){
    fail:['✗',' no','Nicht bestanden','ما نجحت','Geçemedin',`${R.q1<.5&&R.q2<.5?'Beide Teile liegen':R.q1<.5?'Teil 1 liegt':'Teil 2 liegt'} unter 50 %. Damit ist die Prüfung nicht bestanden, auch ohne mündlichen Teil.`,`${R.q1<.5&&R.q2<.5?'القسمين':R.q1<.5?'القسم الأول':'القسم الثاني'} تحت 50%، وهيك الامتحان راسب.`,`${R.q1<.5&&R.q2<.5?'İki bölüm de':R.q1<.5?'1. bölüm':'2. bölüm'} %50’nin altında. Bu yüzden sınav geçilmedi.`]}[R.res];
   const part=(t,ar,tr,r,n,q,p,max)=>`<div class="xpart"><div class="prog"><span>${pick2(t,ar,tr)}</span><span>${tx('{a} / {b} Punkte',{a:xpt(p),b:xpt(max)})}</span></div><div class="pbar${q<XR.part?' low':''}"><i style="width:${q*100}%"></i></div><small>${tx('{a} von {b} richtig',{a:r,b:n})} · ${pct(q)} % · ${tx(q<XR.part?'unter 50 %':'mindestens 50 % geschafft')}</small></div>`;
   const it=[];
-  X.t1.forEach((e,j)=>{const {q,s}=xItem(e),ok=mcOk(e.a,q.c);it.push({ok,h:`<details class="card xrev"><summary><span class="${ok?'g':'r'}">${ok?'✓':'✗'}</span> <span class="vh">${tx(ok?'Richtig':'Falsch')}:</span><b${LD}>${j+1}. ${esc(q.q)}</b></summary><div class="hint"${LD}>${esc(s.de)}</div>${xmc(q.o,q.c,e.a)}${qex(q)}</details>`,p:1})});
+  X.t1.forEach((e,j)=>{const {q,s}=xItem(e),ok=mcOk(e.a,q.c);it.push({ok,h:`<details class="card xrev"><summary><span class="${ok?'g':'r'}">${ok?'✓':'✗'}</span> <span class="vh">${tx(ok?'Richtig':'Falsch')}:</span><b${LD}>${j+1}. ${esc(q.q)}</b></summary><div class="hint"${LD}>${esc(s.de)}</div>${xmc(q.o,q.c,e.a)}${qex(q,e.a)}</details>`,p:1})});
   X.t2.forEach((e,j)=>{const oks=e.qs.map((_,k)=>xRight(e,k)),ok=oks.every(Boolean);it.push({ok,p:2,h:`<details class="card xrev"><summary><span class="${ok?'g':'r'}">${ok?'✓':'✗'}</span> <span class="vh">${tx(ok?'Richtig':'Nicht alles richtig')}:</span><b>${j+1}. ${e.k==='case'?tx('Fallstudie')+': ':''}${dt(e.t)}</b> <small>${tx('{a} von {b} richtig',{a:oks.filter(Boolean).length,b:oks.length})}</small></summary>
     ${e.k==='case'?`<div class="story"${LD} style="margin-top:8px">${esc(e.story)}</div>${x2(e.ar,e.tr,'l2x')}`:''}
     ${e.qs.map((x,k)=>`<div style="margin-top:14px"><b${LD} style="display:block">${e.k==='case'?k+1+'. ':''}${esc(x.q)}</b>${x.type==='mc'?`${xmc(x.o,x.c,e.a[k])}<div class="expl"${LD} style="margin-top:8px">${esc(x.w)}</div>${x2(x.war,x.wtr,'l2x')}`:(xHas(e.a[k])?'':`<div><small>${tx('Nicht beantwortet')}</small></div>`)+solBox(xHas(e.a[k])?oks[k]:null,x.a,x.dec??2,x.u,x.w,x.s,x.war,x.wtr,xHas(e.a[k])?readNum(e.a[k]):null,x.d)}</div>`).join('')}</details>`})});
